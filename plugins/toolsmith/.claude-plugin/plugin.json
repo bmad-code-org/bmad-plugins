@@ -1,7 +1,7 @@
 {
   "name": "bmad-toolsmith",
-  "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
   "version": "7.0.0",
+  "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
   "author": {
     "name": "Brian (BMad) Madison"
   },

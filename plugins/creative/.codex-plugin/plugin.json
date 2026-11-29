@@ -18,12 +18,20 @@
   ],
   "interface": {
     "displayName": "BMad Creative",
-    "shortDescription": "Voice-grounded writing, keynote decks, worldbuilding, and creative studio rooms.",
-    "longDescription": "Clio (bmad-creative-agent-director) replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop linter, eight coached creative document templates, and three multi-persona studio rooms.",
+    "shortDescription": "Creative writing & studio",
+    "longDescription": "Clio replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop prose linter, coached creative writing workflows, and collaborative studio rooms.",
     "developerName": "BMad Code Open Source Team",
     "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Outline a conference keynote in my voice with Clio",
+      "Convene the Creative Studio on a tough problem"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

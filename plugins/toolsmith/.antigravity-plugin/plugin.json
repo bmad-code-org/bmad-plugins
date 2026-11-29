@@ -1,13 +1,13 @@
 {
   "name": "bmad-toolsmith",
-  "displayName": "BMad Toolsmith",
   "version": "7.0.0",
   "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
-  "suggestedPrompts": [
-    "Help me build and evaluate a new custom skill with Smithy",
-    "Convert these prompts into a reusable skill and run trigger evals"
-  ],
-  "category": "Developer Tools",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
   "keywords": [
     "bmad",
     "toolsmith",
@@ -16,11 +16,11 @@
     "agents",
     "modules"
   ],
-  "author": {
-    "name": "Brian (BMad) Madison"
-  },
-  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "license": "MIT",
+  "displayName": "BMad Toolsmith",
+  "category": "Developer Tools",
+  "suggestedPrompts": [
+    "Build and evaluate a new custom skill with Smithy",
+    "Convert these prompts into a skill with trigger evals"
+  ],
   "logo": "assets/icon.png"
 }

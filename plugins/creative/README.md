@@ -1,6 +1,6 @@
 # BMad Creative
 
-Clio (bmad-creative-agent-director) replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop linter, eight coached creative document templates, and three multi-persona studio rooms.
+Clio replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop prose linter, coached creative writing workflows, and collaborative studio rooms.
 
 - **Plugin:** `bmad-creative` (`7.0.0`)
 - **Modules bundled:** `creative`
@@ -8,19 +8,20 @@ Clio (bmad-creative-agent-director) replaces the Creative Intelligence Suite wit
 
 ## Prerequisites
 
-Requires **bmad-core-tools** (`bmad` + `bmad-facilitate`).
+Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`).
 
 ## Install
 
-```bash
-claude plugin install bmad-creative --marketplace bmad-code-org/bmad-plugins
-```
+- **Claude Code:** `claude plugin install bmad-creative --marketplace bmad-code-org/bmad-plugins` (or `/plugin marketplace add bmad-code-org/bmad-plugins` then `/plugin install bmad-creative@bmad`)
+- **GitHub Copilot CLI:** `copilot plugin marketplace add bmad-code-org/bmad-plugins` then `copilot plugin install bmad-creative@bmad`
+- **OpenAI Codex:** `codex plugin marketplace add bmad-code-org/bmad-plugins`, then install `bmad-creative` via `/plugins` in Codex CLI / Codex App
+- **Qwen Code:** `qwen extensions install bmad-code-org/bmad-plugins:bmad-creative`
 
-Or inside Claude Code: `/plugin marketplace add bmad-code-org/bmad-plugins`, then `/plugin install bmad-creative@bmad`.
+In Claude Code, plugin skills are namespaced as `/<plugin>:<skill>` (for example, `/bmad-creative:...`), or invoke them naturally by describing what you want.
 
 ## Setup
 
-Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run `/bmad setup` in your project.
+Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run BMad setup inside your project (ask your agent to set up BMad, or run `/bmad-core-tools:bmad setup` in Claude Code).
 
 ## Included Skills (1)
 

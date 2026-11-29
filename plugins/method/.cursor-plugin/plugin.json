@@ -1,8 +1,7 @@
 {
   "name": "bmad-method",
-  "displayName": "BMad Method",
-  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
   "version": "7.0.0",
+  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -18,6 +17,7 @@
     "tickets",
     "development"
   ],
+  "displayName": "BMad Method",
   "skills": "./skills/",
   "logo": "./assets/icon.png"
 }

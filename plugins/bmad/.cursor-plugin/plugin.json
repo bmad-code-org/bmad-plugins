@@ -1,8 +1,7 @@
 {
   "name": "bmad",
-  "displayName": "BMad",
-  "description": "Self-contained BMad bundle combining Core Tools, BMad Method, and Toolsmith for end-to-end AI software delivery and skill authoring.",
   "version": "7.0.0",
+  "description": "Self-contained BMad bundle combining Core Tools, BMad Method, and Toolsmith for end-to-end AI software delivery and skill authoring.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -18,6 +17,7 @@
     "toolsmith",
     "skills"
   ],
+  "displayName": "BMad",
   "skills": "./skills/",
   "logo": "./assets/icon.png"
 }

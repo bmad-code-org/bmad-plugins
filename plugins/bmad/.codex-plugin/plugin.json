@@ -19,12 +19,20 @@
   ],
   "interface": {
     "displayName": "BMad",
-    "shortDescription": "Complete self-contained BMad bundle: Core Tools + BMad Method + Toolsmith.",
-    "longDescription": "Official portal distribution bundling Core Tools (bmad agent, facilitation, brainstorming, research, review, party mode), BMad Method (Mary, John, Sally, Winston, Sofia, Amelia, ticket trees, builds, code reviews, walkthroughs), and Toolsmith (Smithy + bmad-eval) in one dependency-free plugin.",
+    "shortDescription": "BMad Core, Method & Toolsmith",
+    "longDescription": "Self-contained official portal bundle combining BMad Core Tools (bmad agent, facilitation, brainstorming, research, review), BMad Method (planning, UX, architecture, ticket trees, builds), and Toolsmith (Smithy and bmad-eval) in one dependency-free plugin.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Initialize BMad in this project",
+      "Plan and build a new feature end to end with BMad Method"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

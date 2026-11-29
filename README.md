@@ -1,8 +1,8 @@
 # BMad Method — Plugins
 
-Multi-platform plugin distribution and marketplace for [BMad Method v7](https://github.com/bmad-code-org/BMAD-METHOD) across Claude Code, OpenAI Codex, Cursor, Antigravity, GitHub Copilot CLI, and Qwen Code. For Skills CLI (`npx bmad-method` / `npx skills add`), install straight from [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).
+Multi-platform plugin distribution and marketplaces for [BMad Method v7](https://github.com/bmad-code-org/BMAD-METHOD) (Claude Code, GitHub Copilot CLI, Qwen Code, OpenAI Codex, and Cursor) plus standalone plugin bundles for Antigravity. For Skills CLI (`npx bmad-method` / `npx skills add`), install straight from [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).
 
-> **Generated distribution repository:** Please star, file issues, and open pull requests in the upstream source repositories — [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (plus [bmad-method-test-architecture-enterprise](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise) and [bmad-loop](https://github.com/bmad-code-org/bmad-loop)). Direct PRs to generated skill trees here will be overwritten on release.
+> **Generated distribution repository:** Please star, file issues, and open pull requests in the upstream source repositories — [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), [bmad-method-test-architecture-enterprise](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise), and [bmad-loop](https://github.com/bmad-code-org/bmad-loop). Direct PRs to generated plugin directories here will be overwritten on release.
 
 ## Marketplace Plugins (Modular)
 
@@ -10,25 +10,25 @@ Self-hosted marketplaces expose 7 modular plugins with zero overlapping skills. 
 
 | Plugin | Path | What it ships | Requires |
 | --- | --- | --- | --- |
-| **`bmad-core-tools`** | `plugins/core-tools/` | BMad Agent (`bmad`), `bmad-facilitate`, `bmad-customize`, brainstorming, deep research, party mode, review, ingest, shard-pro | — |
-| **`bmad-method`** | `plugins/method/` | Mary, John, Sally, Winston, Sofia, Amelia, ticket trees, `bmad-build`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective` | `bmad-core-tools` |
+| **`bmad-core-tools`** | `plugins/core-tools/` | BMad Agent (`bmad`), facilitation, customization, brainstorming, deep research, party mode, review, ingest, sharding | — |
+| **`bmad-method`** | `plugins/method/` | Mary, John, Sally, Winston, Sofia, Amelia, ticket trees, build, code review, walkthrough, retrospective | `bmad-core-tools` |
 | **`bmad-toolsmith`** | `plugins/toolsmith/` | Smithy (`bmad-toolsmith`) and `bmad-eval` for building and evaluating skills, memory agents, and modules | `bmad-core-tools` |
-| **`bmad-founder`** | `plugins/founder/` | Nadia (`bmad-founder-agent-advisor`) for startup diagnostics, financial math, fundraising, and pitch rehearsal | `bmad-core-tools` |
+| **`bmad-founder`** | `plugins/founder/` | Nadia (`bmad-founder-agent-advisor`) for startup diagnostics, Python financial math, fundraising, and pitch rehearsal | `bmad-core-tools` |
 | **`bmad-creative`** | `plugins/creative/` | Clio (`bmad-creative-agent-director`) for voice-grounded writing, talks, decks, and creative studio rooms | `bmad-core-tools` |
 | **`bmad-tea`** | `plugins/tea/` | Murat (`bmad-tea`) and test-architecture workflows | `bmad-core-tools` |
 | **`bmad-loop`** | `plugins/bmad-loop/` | Skills for the unattended `bmad-loop` ticket-tree orchestrator | `bmad-core-tools`, `bmad-method` |
 
 ## Self-Contained Portal Bundle
 
-`plugins/bmad/` (`bmad`) bundles **`core-tools` + `method` + `toolsmith`** into one dependency-free plugin for official directories (Anthropic Developer Portal subdirectory `plugins/bmad`, OpenAI Plugin Portal rootless `.zip` via `release.py --zip`, and standalone Antigravity or Cursor installs). It is intentionally omitted from the self-hosted `marketplace.json` indexes so marketplace users do not hit duplicate skill copies alongside `bmad-core-tools`.
+`plugins/bmad/` (`bmad`) bundles **`core-tools` + `method` + `toolsmith`** into one dependency-free plugin for official directories (Anthropic Developer Portal subdirectory `plugins/bmad/`, OpenAI Plugin Portal rootless `.zip` via `release.py --zip`, and standalone Antigravity or Cursor installs). It is intentionally omitted from the self-hosted `marketplace.json` catalogs so marketplace users do not hit duplicate skill copies alongside `bmad-core-tools`.
 
 ## Install
 
-Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run `/bmad setup` inside your project after installing the plugin(s).
+Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then initialize `_bmad/` in your project after installing your plugins.
 
-### Claude Code / GitHub Copilot CLI / Qwen
+### Claude Code
 
-Add the marketplace and install plugins inside your session:
+In an active session:
 
 ```text
 /plugin marketplace add bmad-code-org/bmad-plugins
@@ -36,14 +36,33 @@ Add the marketplace and install plugins inside your session:
 /plugin install bmad-method@bmad
 ```
 
-Or install directly from your terminal with the Claude CLI:
+Or from your terminal:
 
 ```bash
 claude plugin install bmad-core-tools --marketplace bmad-code-org/bmad-plugins
 claude plugin install bmad-method --marketplace bmad-code-org/bmad-plugins
 ```
 
-Add any other module plugins you want (`bmad-toolsmith@bmad`, `bmad-founder@bmad`, `bmad-creative@bmad`, `bmad-tea@bmad`, `bmad-loop@bmad`).
+Claude Code namespaces plugin slash commands as `/<plugin>:<skill>`. After installing modular plugins, run `/bmad-core-tools:bmad setup` (or `/bmad:bmad setup` when using the self-contained `bmad` bundle), or simply ask Claude to run BMad setup in natural language.
+
+Optional add-ons: `bmad-toolsmith@bmad`, `bmad-founder@bmad`, `bmad-creative@bmad`, `bmad-tea@bmad`, `bmad-loop@bmad`.
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add bmad-code-org/bmad-plugins
+copilot plugin install bmad-core-tools@bmad
+copilot plugin install bmad-method@bmad
+```
+
+### Qwen Code
+
+```bash
+qwen extensions install bmad-code-org/bmad-plugins:bmad-core-tools
+qwen extensions install bmad-code-org/bmad-plugins:bmad-method
+```
+
+Or run `qwen extensions install bmad-code-org/bmad-plugins` to pick plugins interactively.
 
 ### OpenAI Codex
 
@@ -51,15 +70,15 @@ Add any other module plugins you want (`bmad-toolsmith@bmad`, `bmad-founder@bmad
 codex plugin marketplace add bmad-code-org/bmad-plugins
 ```
 
-Or select `bmad-core-tools` and add-on plugins via `/plugins` in Codex CLI / Codex App.
+Then run `/plugins` in Codex CLI or open the plugin browser in the Codex App to install `bmad-core-tools` and any add-on plugins (`bmad-method`, `bmad-toolsmith`, `bmad-founder`, `bmad-creative`, `bmad-tea`, `bmad-loop`). Start a new session after installing.
 
 ### Cursor
 
-Register this repository's `.cursor-plugin/marketplace.json` in Cursor or install `bmad-core-tools` and add-on plugins from `plugins/<module>/`.
+Register this repository's `.cursor-plugin/marketplace.json` in Cursor (`Settings -> Plugins / Marketplaces` or workspace plugin config) to pick from the 7 modular plugins, or load a plugin folder directly (`plugins/<module>/` or the self-contained `plugins/bmad/` bundle).
 
 ### Antigravity
 
-Clone this repository locally and install either the self-contained bundle or individual plugin directories under `plugins/`:
+Clone this repository locally and install either the self-contained `plugins/bmad` bundle or individual plugin directories under `plugins/`:
 
 ```bash
 git clone --depth 1 https://github.com/bmad-code-org/bmad-plugins.git
@@ -68,18 +87,27 @@ agy plugin install ./bmad-plugins/plugins/bmad
 
 ## Maintainers
 
-Requires Python 3.11+ (stdlib only):
+Requires Python 3.11+ (stdlib only); metadata lives in `catalog.toml`:
 
 ```bash
-# Rebuild all 7 modular plugins + the portal bundle from upstream main branches
+# Rebuild all 7 modular plugins + portal bundle from upstream default branches (main)
 python3 release.py
 
-# Also export clean rootless Codex/OpenAI portal .zip packages into dist/
+# Rebuild and export validated rootless OpenAI/Codex portal .zip packages into dist/
 python3 release.py --zip
 
-# Validate checked-in plugins, manifests, and marketplaces offline
-python3 release.py --validate
+# Rehearse against a local checkout before pushing upstream main
+python3 release.py --source bmad-code-org/BMAD-METHOD=/path/to/BMAD-METHOD --zip
 
-# Run generator and validator unit tests
+# Rebuild a subset of plugins cleanly (keeping marketplace metadata valid)
+python3 release.py --only bmad-tea
+
+# Offline checks (run automatically by CI)
+python3 release.py --validate
+python3 release.py --zip-existing
 python3 -m unittest -v test_release.py
 ```
+
+## License & Trademarks
+
+MIT — see [LICENSE](LICENSE). See the upstream [Trademark Notice](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/TRADEMARK.md) and [Contributors](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CONTRIBUTORS.md) in [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).

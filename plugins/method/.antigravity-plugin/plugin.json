@@ -1,13 +1,13 @@
 {
   "name": "bmad-method",
-  "displayName": "BMad Method",
   "version": "7.0.0",
   "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
-  "suggestedPrompts": [
-    "Let's plan and build a new feature using BMad Method",
-    "Run a multi-lens code review on my current branch"
-  ],
-  "category": "Developer Tools",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
   "keywords": [
     "bmad",
     "agile",
@@ -17,11 +17,11 @@
     "tickets",
     "development"
   ],
-  "author": {
-    "name": "Brian (BMad) Madison"
-  },
-  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "license": "MIT",
+  "displayName": "BMad Method",
+  "category": "Developer Tools",
+  "suggestedPrompts": [
+    "Plan and build a new feature with BMad Method",
+    "Run a multi-lens code review on my current branch"
+  ],
   "logo": "assets/icon.png"
 }

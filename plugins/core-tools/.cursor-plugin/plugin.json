@@ -1,8 +1,7 @@
 {
   "name": "bmad-core-tools",
-  "displayName": "BMad Core Tools",
-  "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
   "version": "7.0.0",
+  "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -18,6 +17,7 @@
     "review",
     "skills"
   ],
+  "displayName": "BMad Core Tools",
   "skills": "./skills/",
   "logo": "./assets/icon.png"
 }
