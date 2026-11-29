@@ -146,6 +146,7 @@ def _init_plugins_repo(root: Path) -> Path:
     repo.mkdir(parents=True)
     shutil.copy2(REPO_ROOT / "catalog.toml", repo / "catalog.toml")
     shutil.copy2(REPO_ROOT / "LICENSE", repo / "LICENSE")
+    shutil.copy2(REPO_ROOT / "TRADEMARK.md", repo / "TRADEMARK.md")
     (repo / "assets").mkdir()
     shutil.copy2(REPO_ROOT / "assets/icon.png", repo / "assets/icon.png")
     return repo
@@ -329,6 +330,7 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
 
             # Verify closed Agent Plugins 1.0 schema (no "skills"), composerIcon, neutral README
             bmad_dir_out = repo / "plugins/bmad"
+            self.assertTrue((bmad_dir_out / "TRADEMARK.md").is_file())
             codex_m = json.loads((bmad_dir_out / ".codex-plugin/plugin.json").read_text())
             self.assertEqual(codex_m["interface"]["composerIcon"], "./assets/icon.png")
             self.assertLessEqual(len(codex_m["interface"]["shortDescription"]), 30)
@@ -337,6 +339,7 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
             with zipfile.ZipFile(zip_path) as zf:
                 names = zf.namelist()
                 self.assertIn("plugin.json", names)
+                self.assertIn("TRADEMARK.md", names)
                 self.assertEqual(zf.getinfo("plugin.json").date_time, release.ZIP_FIXED_DT)
                 root_json = json.loads(zf.read("plugin.json").decode("utf-8"))
                 self.assertEqual(set(root_json), release.AGENT_PLUGINS_ROOT_KEYS)

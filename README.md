@@ -110,4 +110,4 @@ python3 -m unittest -v test_release.py
 
 ## License & Trademarks
 
-MIT — see [LICENSE](LICENSE). See the upstream [Trademark Notice](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/TRADEMARK.md) and [Contributors](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CONTRIBUTORS.md) in [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).
+MIT — see [LICENSE](LICENSE) and [TRADEMARK.md](TRADEMARK.md). See [Contributors](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CONTRIBUTORS.md) in [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).

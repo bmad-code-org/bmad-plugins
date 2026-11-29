@@ -33,6 +33,7 @@ from typing import Any, NoReturn
 REPO_ROOT = Path(__file__).resolve().parent
 CATALOG_REL = Path("catalog.toml")
 LICENSE_REL = Path("LICENSE")
+TRADEMARK_REL = Path("TRADEMARK.md")
 ICON_REL = Path("assets/icon.png")
 DIST_REL = Path("dist")
 
@@ -756,10 +757,13 @@ def _stage_plugin(
 ) -> str:
     icon_src = repo_root / ICON_REL
     license_src = repo_root / LICENSE_REL
+    trademark_src = repo_root / TRADEMARK_REL
     if not icon_src.is_file():
         fail(f"missing {icon_src}")
     if not license_src.is_file():
         fail(f"missing {license_src}")
+    if not trademark_src.is_file():
+        fail(f"missing {trademark_src}")
 
     missing_mods = [code for code in spec.modules if code not in all_modules]
     if missing_mods:
@@ -794,6 +798,7 @@ def _stage_plugin(
     icon_dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(icon_src, icon_dest)
     shutil.copy2(license_src, dest_dir / LICENSE_REL)
+    shutil.copy2(trademark_src, dest_dir / TRADEMARK_REL)
     _write_plugin_manifests(dest_dir, spec, version, copied_names, meta)
 
     sources_str = ", ".join(dict.fromkeys(mod.source_slug for mod in discovered))
@@ -868,8 +873,11 @@ def export_codex_zip(
     """Export a deterministic rootless `.zip` for OpenAI Plugin Portal and Codex uploads."""
     plugin_root = repo_root / "plugins" / spec.dir_name
     license_file = repo_root / LICENSE_REL
+    trademark_file = repo_root / TRADEMARK_REL
     if not license_file.is_file():
         fail(f"missing {license_file}")
+    if not trademark_file.is_file():
+        fail(f"missing {trademark_file}")
     if not plugin_root.is_dir():
         fail(f"missing plugin directory {plugin_root}")
 
@@ -891,12 +899,17 @@ def export_codex_zip(
         _zip_writestr(zf, ROOT_PLUGIN_REL.as_posix(), (json.dumps(root_manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         _zip_writestr(zf, "README.md", neutral_readme)
         _zip_writestr(zf, "LICENSE", license_file.read_bytes())
+        _zip_writestr(zf, TRADEMARK_REL.as_posix(), trademark_file.read_bytes())
 
         for file_path in sorted(plugin_root.rglob("*")):
             if not file_path.is_file():
                 continue
             rel = file_path.relative_to(plugin_root)
-            if not rel.parts or rel.parts[0] in ZIP_EXCLUDE_TOP_DIRS or rel.as_posix() in {"README.md", "LICENSE", ROOT_PLUGIN_REL.as_posix()}:
+            if (
+                not rel.parts
+                or rel.parts[0] in ZIP_EXCLUDE_TOP_DIRS
+                or rel.as_posix() in {"README.md", "LICENSE", TRADEMARK_REL.as_posix(), ROOT_PLUGIN_REL.as_posix()}
+            ):
                 continue
             if is_ignored_relpath(rel):
                 continue
@@ -938,7 +951,14 @@ def validate_zip(zip_path: Path, spec: PluginSpec, version: str, meta: dict[str,
         if len(names) != len(set(names)):
             fail(f"{zip_path}: contains duplicate zip entries")
         name_set = set(names)
-        for req in (ROOT_PLUGIN_REL.as_posix(), CODEX_PLUGIN_REL.as_posix(), ICON_REL.as_posix(), "README.md", "LICENSE"):
+        for req in (
+            ROOT_PLUGIN_REL.as_posix(),
+            CODEX_PLUGIN_REL.as_posix(),
+            ICON_REL.as_posix(),
+            "README.md",
+            "LICENSE",
+            TRADEMARK_REL.as_posix(),
+        ):
             if req not in name_set:
                 fail(f"{zip_path}: missing {req}")
         for entry in names:
@@ -1149,6 +1169,8 @@ def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
     cat = catalog or load_catalog(repo_root / CATALOG_REL)
     if not (repo_root / LICENSE_REL).is_file():
         fail(f"missing {repo_root / LICENSE_REL}")
+    if not (repo_root / TRADEMARK_REL).is_file():
+        fail(f"missing {repo_root / TRADEMARK_REL}")
     if not (repo_root / ICON_REL).is_file():
         fail(f"missing {repo_root / ICON_REL}")
 
@@ -1168,7 +1190,7 @@ def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
 
     for spec in cat.all_specs:
         plugin_root = plugins_dir / spec.dir_name
-        for req in ("README.md", LICENSE_REL.as_posix(), ICON_REL.as_posix()):
+        for req in ("README.md", LICENSE_REL.as_posix(), TRADEMARK_REL.as_posix(), ICON_REL.as_posix()):
             if not (plugin_root / req).is_file():
                 fail(f"plugins/{spec.dir_name}: missing {req}")
 
@@ -1383,12 +1405,12 @@ def main(argv: list[str] | None = None, *, repo_root: Path | None = None) -> int
         # Assemble complete target tree inside temporary staging dir and validate BEFORE mutating repo_root.
         target_view = stage_root / "repo"
         target_view.mkdir()
-        shutil.copy2(root / CATALOG_REL, target_view / CATALOG_REL)
-        shutil.copy2(root / LICENSE_REL, target_view / LICENSE_REL)
-        (target_view / "assets").mkdir()
-        if not (root / ICON_REL).is_file():
-            fail(f"missing {root / ICON_REL}")
-        shutil.copy2(root / ICON_REL, target_view / ICON_REL)
+        for req_rel in (CATALOG_REL, LICENSE_REL, TRADEMARK_REL, ICON_REL):
+            if not (root / req_rel).is_file():
+                fail(f"missing {root / req_rel}")
+            dest_file = target_view / req_rel
+            dest_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / req_rel, dest_file)
 
         selected_names = {spec.name for spec in selected}
         all_versions: dict[str, str] = {}
