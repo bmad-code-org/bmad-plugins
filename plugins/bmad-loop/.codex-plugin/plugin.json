@@ -1,0 +1,29 @@
+{
+  "name": "bmad-loop",
+  "version": "0.13.2",
+  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/bmad-loop",
+  "repository": "https://github.com/bmad-code-org/bmad-loop",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "automation",
+    "orchestrator",
+    "autonomous",
+    "tickets",
+    "loop"
+  ],
+  "interface": {
+    "displayName": "BMad Loop",
+    "shortDescription": "Setup, resolution, and epic sweep skills for the unattended bmad-loop orchestrator.",
+    "longDescription": "BMad Loop integrates the bmad-loop CLI/TUI orchestrator with your v7 ticket tree via bmad-loop-setup, bmad-loop-resolve, and bmad-loop-sweep.",
+    "developerName": "BMad Code Open Source Team",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/bmad-code-org/bmad-loop",
+    "logo": "./assets/icon.png"
+  },
+  "skills": "./skills/"
+}

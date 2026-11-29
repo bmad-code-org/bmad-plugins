@@ -1,0 +1,19 @@
+{
+  "name": "bmad-loop",
+  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
+  "version": "0.13.2",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/bmad-loop",
+  "repository": "https://github.com/bmad-code-org/bmad-loop",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "automation",
+    "orchestrator",
+    "autonomous",
+    "tickets",
+    "loop"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "bmad",
+  "version": "7.0.0",
+  "description": "Self-contained BMad bundle combining Core Tools, BMad Method, and Toolsmith for end-to-end AI software delivery and skill authoring.",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "agile",
+    "agents",
+    "specs",
+    "architecture",
+    "toolsmith",
+    "skills"
+  ],
+  "interface": {
+    "displayName": "BMad",
+    "shortDescription": "Complete self-contained BMad bundle: Core Tools + BMad Method + Toolsmith.",
+    "longDescription": "Official portal distribution bundling Core Tools (bmad agent, facilitation, brainstorming, research, review, party mode), BMad Method (Mary, John, Sally, Winston, Sofia, Amelia, ticket trees, builds, code reviews, walkthroughs), and Toolsmith (Smithy + bmad-eval) in one dependency-free plugin.",
+    "developerName": "BMad Code Open Source Team",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "logo": "./assets/icon.png"
+  },
+  "skills": "./skills/"
+}

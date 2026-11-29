@@ -1,7 +1,7 @@
 {
   "name": "bmad-method",
-  "version": "6.13.0-next",
-  "description": "BMAD Method core — agents and workflows for product analysis, planning, architecture, and implementation.",
+  "version": "7.0.0",
+  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -11,19 +11,20 @@
   "keywords": [
     "bmad",
     "agile",
-    "ai",
-    "orchestrator",
-    "development",
-    "methodology",
-    "agents"
+    "specs",
+    "architecture",
+    "ux",
+    "tickets",
+    "development"
   ],
   "interface": {
-    "displayName": "BMAD Method",
-    "shortDescription": "BMAD Method core — agents and workflows for product analysis, planning, architecture, and implementation.",
-    "longDescription": "The core BMAD Method skill set: analyst, PM, architect, UX and dev agents plus the workflows that connect them — briefs, PRDs, specs, architecture, epics and stories, implementation, and review. From the team behind BMAD-METHOD.",
+    "displayName": "BMad Method",
+    "shortDescription": "Full-lifecycle AI software delivery agents, specs, ticket trees, builds, and reviews.",
+    "longDescription": "The BMad Method software delivery suite: Mary (Analyst), John (PM), Sally (UX Designer), Winston (Architect), Sofia (Product Owner), and Amelia (Developer), together with bmad-build, bmad-build-auto, bmad-code-review, bmad-walkthrough, bmad-project-context, bmad-qa-generate-e2e-tests, and bmad-retrospective.",
     "developerName": "BMad Code Open Source Team",
-    "category": "Productivity",
-    "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD"
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "logo": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

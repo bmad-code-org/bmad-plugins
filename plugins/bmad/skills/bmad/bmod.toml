@@ -1,0 +1,7 @@
+[skill]
+bmod = "bmod-core-tools"
+source = "plugin:bmad"
+
+[skill.help]
+phase = "anytime"
+when = "Setup, status, updates, migrations, active_initiative, module help"

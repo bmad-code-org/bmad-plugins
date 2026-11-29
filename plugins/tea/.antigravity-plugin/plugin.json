@@ -1,0 +1,26 @@
+{
+  "name": "bmad-tea",
+  "displayName": "BMad Test Architect (TEA)",
+  "version": "4.6.2",
+  "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates.",
+  "suggestedPrompts": [
+    "Ask Murat to design a risk-based test strategy for this repo",
+    "Run test traceability and check our release gate readiness"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "bmad",
+    "testing",
+    "qa",
+    "automation",
+    "traceability",
+    "tea"
+  ],
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise",
+  "repository": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise",
+  "license": "MIT",
+  "logo": "assets/icon.png"
+}

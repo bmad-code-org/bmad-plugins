@@ -3,43 +3,166 @@
   "owner": {
     "name": "Brian (BMad) Madison"
   },
-  "description": "Breakthrough Method of Agile AI-driven Development — a full-lifecycle framework with agents and workflows for analysis, planning, architecture, and implementation.",
-  "license": "MIT",
-  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
-  "keywords": [
-    "bmad",
-    "agile",
-    "ai",
-    "orchestrator",
-    "development",
-    "methodology",
-    "agents",
-    "brainstorming",
-    "thinking"
-  ],
+  "metadata": {
+    "description": "Breakthrough Method of Agile Ai Driven Development — modular BMad v7 skills for software delivery, facilitation, toolsmithing, startups, creative work, and QA."
+  },
   "plugins": [
     {
-      "name": "bmad-method",
-      "displayName": "BMAD Method",
-      "source": "./plugins/method",
-      "strict": false,
-      "description": "BMAD Method core — agents and workflows for product analysis, planning, architecture, and implementation.",
-      "version": "6.13.0-next",
+      "name": "bmad-core-tools",
+      "source": "./plugins/core-tools",
+      "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
+      "version": "7.0.0",
       "author": {
         "name": "Brian (BMad) Madison"
-      }
+      },
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "agents",
+        "facilitation",
+        "brainstorming",
+        "research",
+        "review",
+        "skills"
+      ],
+      "category": "Productivity",
+      "strict": true
     },
     {
-      "name": "bmad-toolbox",
-      "displayName": "BMAD Toolbox",
-      "source": "./plugins/toolbox",
-      "strict": false,
-      "description": "BMAD Toolbox — generally useful standalone skills from the BMAD Method.",
-      "version": "6.13.0-next",
+      "name": "bmad-method",
+      "source": "./plugins/method",
+      "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
+      "version": "7.0.0",
       "author": {
         "name": "Brian (BMad) Madison"
-      }
+      },
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "agile",
+        "specs",
+        "architecture",
+        "ux",
+        "tickets",
+        "development"
+      ],
+      "category": "Developer Tools",
+      "strict": true
+    },
+    {
+      "name": "bmad-toolsmith",
+      "source": "./plugins/toolsmith",
+      "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
+      "version": "7.0.0",
+      "author": {
+        "name": "Brian (BMad) Madison"
+      },
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "toolsmith",
+        "skills",
+        "evals",
+        "agents",
+        "modules"
+      ],
+      "category": "Developer Tools",
+      "strict": true
+    },
+    {
+      "name": "bmad-founder",
+      "source": "./plugins/founder",
+      "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
+      "version": "7.0.0",
+      "author": {
+        "name": "Brian (BMad) Madison"
+      },
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "founder",
+        "startup",
+        "fundraising",
+        "pitch",
+        "pricing",
+        "runway"
+      ],
+      "category": "Productivity",
+      "strict": true
+    },
+    {
+      "name": "bmad-creative",
+      "source": "./plugins/creative",
+      "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
+      "version": "7.0.0",
+      "author": {
+        "name": "Brian (BMad) Madison"
+      },
+      "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "creative",
+        "writing",
+        "storytelling",
+        "talks",
+        "presentations"
+      ],
+      "category": "Productivity",
+      "strict": true
+    },
+    {
+      "name": "bmad-tea",
+      "source": "./plugins/tea",
+      "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates.",
+      "version": "4.6.2",
+      "author": {
+        "name": "Brian (BMad) Madison"
+      },
+      "homepage": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise",
+      "repository": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "testing",
+        "qa",
+        "automation",
+        "traceability",
+        "tea"
+      ],
+      "category": "Developer Tools",
+      "strict": true
+    },
+    {
+      "name": "bmad-loop",
+      "source": "./plugins/bmad-loop",
+      "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
+      "version": "0.13.2",
+      "author": {
+        "name": "Brian (BMad) Madison"
+      },
+      "homepage": "https://github.com/bmad-code-org/bmad-loop",
+      "repository": "https://github.com/bmad-code-org/bmad-loop",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "automation",
+        "orchestrator",
+        "autonomous",
+        "tickets",
+        "loop"
+      ],
+      "category": "Developer Tools",
+      "strict": true
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "name": "bmad-method",
+  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
+  "version": "7.0.0",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "agile",
+    "specs",
+    "architecture",
+    "ux",
+    "tickets",
+    "development"
+  ]
+}

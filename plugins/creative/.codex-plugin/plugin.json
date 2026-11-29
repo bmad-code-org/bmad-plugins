@@ -1,0 +1,29 @@
+{
+  "name": "bmad-creative",
+  "version": "7.0.0",
+  "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "creative",
+    "writing",
+    "storytelling",
+    "talks",
+    "presentations"
+  ],
+  "interface": {
+    "displayName": "BMad Creative",
+    "shortDescription": "Voice-grounded writing, keynote decks, worldbuilding, and creative studio rooms.",
+    "longDescription": "Clio (bmad-creative-agent-director) replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop linter, eight coached creative document templates, and three multi-persona studio rooms.",
+    "developerName": "BMad Code Open Source Team",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "logo": "./assets/icon.png"
+  },
+  "skills": "./skills/"
+}

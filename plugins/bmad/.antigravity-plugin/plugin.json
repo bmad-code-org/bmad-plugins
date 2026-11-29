@@ -1,0 +1,27 @@
+{
+  "name": "bmad",
+  "displayName": "BMad",
+  "version": "7.0.0",
+  "description": "Self-contained BMad bundle combining Core Tools, BMad Method, and Toolsmith for end-to-end AI software delivery and skill authoring.",
+  "suggestedPrompts": [
+    "Initialize BMad in this project with /bmad setup",
+    "Plan and build a new feature end to end with BMad Method"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "bmad",
+    "agile",
+    "agents",
+    "specs",
+    "architecture",
+    "toolsmith",
+    "skills"
+  ],
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "logo": "assets/icon.png"
+}

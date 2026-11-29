@@ -1,0 +1,27 @@
+{
+  "name": "bmad-founder",
+  "displayName": "BMad Founder",
+  "version": "7.0.0",
+  "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
+  "suggestedPrompts": [
+    "Ask Nadia to run a startup diagnostic and calculate our runway",
+    "Help me craft our pitch deck and rehearse in the Pitch Room"
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "bmad",
+    "founder",
+    "startup",
+    "fundraising",
+    "pitch",
+    "pricing",
+    "runway"
+  ],
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "logo": "assets/icon.png"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "bmad-core-tools",
+  "version": "7.0.0",
+  "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "agents",
+    "facilitation",
+    "brainstorming",
+    "research",
+    "review",
+    "skills"
+  ],
+  "interface": {
+    "displayName": "BMad Core Tools",
+    "shortDescription": "The BMad Agent and shared facilitation, research, review, and ideation skills.",
+    "longDescription": "Required foundation for every BMad module: the BMad Agent (bmad) for setup, status, updates, migrations, and modular help, plus bmad-facilitate, bmad-customize, bmad-advanced-elicitation, bmad-brainstorming, bmad-deep-recon, bmad-forge-idea, bmad-ingest, bmad-party-mode, bmad-review, and bmad-shard-pro.",
+    "developerName": "BMad Code Open Source Team",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "logo": "./assets/icon.png"
+  },
+  "skills": "./skills/"
+}

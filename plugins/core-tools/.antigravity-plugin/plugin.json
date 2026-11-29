@@ -1,0 +1,27 @@
+{
+  "name": "bmad-core-tools",
+  "displayName": "BMad Core Tools",
+  "version": "7.0.0",
+  "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
+  "suggestedPrompts": [
+    "Set up BMad in this project with /bmad setup",
+    "Let's brainstorm and stress-test an idea with BMad"
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "bmad",
+    "agents",
+    "facilitation",
+    "brainstorming",
+    "research",
+    "review",
+    "skills"
+  ],
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "logo": "assets/icon.png"
+}

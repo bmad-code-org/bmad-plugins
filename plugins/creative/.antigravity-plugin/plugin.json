@@ -1,0 +1,26 @@
+{
+  "name": "bmad-creative",
+  "displayName": "BMad Creative",
+  "version": "7.0.0",
+  "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
+  "suggestedPrompts": [
+    "Ask Clio to help me outline a conference keynote in my own voice",
+    "Convene the Creative Studio to crack a tough non-code problem"
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "bmad",
+    "creative",
+    "writing",
+    "storytelling",
+    "talks",
+    "presentations"
+  ],
+  "author": {
+    "name": "Brian (BMad) Madison"
+  },
+  "homepage": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "repository": "https://github.com/bmad-code-org/BMAD-METHOD",
+  "license": "MIT",
+  "logo": "assets/icon.png"
+}
