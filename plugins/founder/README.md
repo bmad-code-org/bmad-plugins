@@ -1,6 +1,6 @@
 # BMad Founder
 
-Nadia coaches startup strategy, pricing, unit economics, market sizing, fundraising, and investor pitch rehearsal using deterministic Python math in one shared business record.
+Nadia coaches startup strategy, pricing, unit economics, market sizing, fundraising, and investor pitch rehearsal using deterministic Python math in one shared business record. Requires bmad-core-tools.
 
 - **Plugin:** `bmad-founder` (`7.0.0`)
 - **Modules bundled:** `founder`

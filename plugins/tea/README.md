@@ -1,6 +1,6 @@
 # BMad Test Architect (TEA)
 
-Test Architect (TEA) adds Murat and workflows for risk-based test design, framework scaffolding, ATDD and automation, test review, NFR evaluation, and release-gate traceability.
+Test Architect (TEA) adds Murat and workflows for risk-based test design, framework scaffolding, ATDD and automation, test review, NFR evaluation, and release-gate traceability. Requires bmad-core-tools.
 
 - **Plugin:** `bmad-tea` (`4.6.2`)
 - **Modules bundled:** `tea`

@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "BMad Toolsmith",
     "shortDescription": "Build & eval AI skills",
-    "longDescription": "Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks.",
+    "longDescription": "Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks. Requires bmad-core-tools.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
     "capabilities": [

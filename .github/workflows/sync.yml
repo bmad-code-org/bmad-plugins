@@ -9,7 +9,7 @@ on:
         default: ""
         type: string
       upload_zips:
-        description: Upload dist/*.zip artifacts even when no tracked files changed
+        description: Upload dist/*.zip artifacts even when no sync PR is created or updated
         required: false
         default: true
         type: boolean
@@ -47,7 +47,7 @@ jobs:
           ONLY_PLUGINS: ${{ inputs.only || '' }}
         run: |
           set -euo pipefail
-          EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --head chore/sync-upstream-plugins --base main --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')"
+          EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --head chore/sync-upstream-plugins --base main --state open --limit 100 --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')"
           echo "existing_pr=$EXISTING" >> "$GITHUB_OUTPUT"
           if [ -n "$EXISTING" ] && [ -n "$ONLY_PLUGINS" ]; then
             echo "::error::An open sync PR (#$EXISTING) already exists on chore/sync-upstream-plugins; merge or close it, or re-run with 'only' blank for a full sync." >&2
@@ -75,6 +75,7 @@ jobs:
       - name: Check for new changes vs main and any open sync PR
         id: diff
         env:
+          GH_TOKEN: ${{ secrets.PLUGINS_SYNC_TOKEN || github.token }}
           EXISTING_PR: ${{ steps.pr_state.outputs.existing_pr }}
         run: |
           set -euo pipefail
@@ -88,24 +89,66 @@ jobs:
           fi
 
           if [ -z "$(git status --porcelain)" ]; then
+            echo "needs_push=false" >> "$GITHUB_OUTPUT"
             echo "needs_pr=false" >> "$GITHUB_OUTPUT"
+            if [ -n "$EXISTING_PR" ]; then
+              echo "close_stale_pr=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "close_stale_pr=false" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
 
-          if [ -n "$EXISTING_PR" ] && git rev-parse --verify -q refs/remotes/origin/chore/sync-upstream-plugins >/dev/null; then
-            TMP_IDX="$(mktemp)"
-            trap 'rm -f "$TMP_IDX"' EXIT
-            cp .git/index "$TMP_IDX"
-            GIT_INDEX_FILE="$TMP_IDX" git add -A
-            if GIT_INDEX_FILE="$TMP_IDX" git diff --cached --quiet origin/chore/sync-upstream-plugins; then
-              echo "needs_pr=false" >> "$GITHUB_OUTPUT"
-              exit 0
+          echo "close_stale_pr=false" >> "$GITHUB_OUTPUT"
+
+          TMP_IDX="$(mktemp)"
+          trap 'rm -f "$TMP_IDX"' EXIT
+          cp .git/index "$TMP_IDX"
+          GIT_INDEX_FILE="$TMP_IDX" git add -A
+          TREE_SHA="$(GIT_INDEX_FILE="$TMP_IDX" git write-tree)"
+          echo "tree_sha=$TREE_SHA" >> "$GITHUB_OUTPUT"
+
+          NEEDS_PUSH=true
+          if git rev-parse --verify -q refs/remotes/origin/chore/sync-upstream-plugins >/dev/null; then
+            REMOTE_TREE="$(git rev-parse 'refs/remotes/origin/chore/sync-upstream-plugins^{tree}')"
+            if [ "$REMOTE_TREE" = "$TREE_SHA" ] && git merge-base --is-ancestor HEAD refs/remotes/origin/chore/sync-upstream-plugins; then
+              NEEDS_PUSH=false
             fi
           fi
+          echo "needs_push=$NEEDS_PUSH" >> "$GITHUB_OUTPUT"
 
-          echo "needs_pr=true" >> "$GITHUB_OUTPUT"
+          if [ "$NEEDS_PUSH" = "true" ] || [ -z "$EXISTING_PR" ]; then
+            echo "needs_pr=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          PR_BODY="$(gh pr view "$EXISTING_PR" --repo "$GITHUB_REPOSITORY" --json body --jq '.body // ""')"
+          if printf '%s\n' "$PR_BODY" | grep -Fq -- "<!-- sync-tree:${TREE_SHA} -->"; then
+            echo "needs_pr=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_pr=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Close obsolete sync pull request
+        if: steps.diff.outputs.close_stale_pr == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PLUGINS_SYNC_TOKEN || github.token }}
+          EXISTING_PR: ${{ steps.pr_state.outputs.existing_pr }}
+        run: |
+          set -euo pipefail
+          gh pr close "$EXISTING_PR" --repo "$GITHUB_REPOSITORY" \
+            --comment "Closing automatically: rebuilt plugins from upstream now match \`main\`."
+          RC=0
+          git ls-remote --exit-code --heads origin chore/sync-upstream-plugins >/dev/null || RC=$?
+          if [ "$RC" -eq 0 ]; then
+            git push origin --delete chore/sync-upstream-plugins
+          elif [ "$RC" -ne 2 ]; then
+            echo "::warning::git ls-remote failed with exit code $RC while checking chore/sync-upstream-plugins" >&2
+            exit "$RC"
+          fi
 
       - name: Upload OpenAI/Codex portal .zip artifacts
+        id: upload_zips
         if: steps.diff.outputs.needs_pr == 'true' || (github.event_name == 'workflow_dispatch' && inputs.upload_zips)
         uses: actions/upload-artifact@v4
         with:
@@ -120,19 +163,24 @@ jobs:
           GH_TOKEN: ${{ secrets.PLUGINS_SYNC_TOKEN || github.token }}
           USING_SYNC_TOKEN: ${{ secrets.PLUGINS_SYNC_TOKEN != '' }}
           EXISTING_PR: ${{ steps.pr_state.outputs.existing_pr }}
+          NEEDS_PUSH: ${{ steps.diff.outputs.needs_push }}
+          TREE_SHA: ${{ steps.diff.outputs.tree_sha }}
+          UPLOAD_OUTCOME: ${{ steps.upload_zips.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          git switch -C chore/sync-upstream-plugins
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore(release): sync plugins from upstream"
-          git push --force origin chore/sync-upstream-plugins
+          if [ "$NEEDS_PUSH" = "true" ]; then
+            git switch -C chore/sync-upstream-plugins
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore(release): sync plugins from upstream"
+            git push --force origin chore/sync-upstream-plugins
+          fi
 
           BODY_FILE="$(mktemp)"
           trap 'rm -f "$BODY_FILE"' EXIT
-          python3 -B - "$BODY_FILE" "$RUN_URL" "$USING_SYNC_TOKEN" <<'PY'
+          python3 -B - "$BODY_FILE" "$RUN_URL" "$USING_SYNC_TOKEN" "$TREE_SHA" "$UPLOAD_OUTCOME" <<'PY'
           import json
           import sys
           import tomllib
@@ -141,6 +189,8 @@ jobs:
           out_path = Path(sys.argv[1])
           run_url = sys.argv[2]
           using_sync_token = sys.argv[3].lower() == "true"
+          tree_sha = sys.argv[4]
+          upload_outcome = sys.argv[5]
 
           mp = json.loads(Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
           catalog = tomllib.loads(Path("catalog.toml").read_text(encoding="utf-8"))
@@ -155,14 +205,18 @@ jobs:
               "| Plugin | Version |",
               "| --- | --- |",
               *rows,
-              "",
-              f"Downloadable OpenAI/Codex portal `.zip` archives are attached to [this workflow run]({run_url}) (`bmad-plugins-zips`).",
           ]
+          if upload_outcome == "success":
+              lines.extend([
+                  "",
+                  f"Downloadable OpenAI/Codex portal `.zip` archives are attached to [this workflow run]({run_url}) (`bmad-plugins-zips`).",
+              ])
           if not using_sync_token:
               lines.extend([
                   "",
-                  "> Note: Built and validated inside the sync workflow above (`PLUGINS_SYNC_TOKEN` is unset, so `pull_request` workflows on this PR are not triggered automatically by `GITHUB_TOKEN`).",
+                  "> Note: Built and validated inside the sync workflow above. Because `PLUGINS_SYNC_TOKEN` is unset, `pull_request` checks triggered by `GITHUB_TOKEN` require a maintainer with write access to approve workflows before running.",
               ])
+          lines.extend(["", f"<!-- sync-tree:{tree_sha} -->"])
           out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
 

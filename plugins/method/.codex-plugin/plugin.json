@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "BMad Method",
     "shortDescription": "AI software delivery suite",
-    "longDescription": "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives.",
+    "longDescription": "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives. Requires bmad-core-tools.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
     "capabilities": [
