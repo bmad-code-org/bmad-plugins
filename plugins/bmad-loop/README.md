@@ -1,6 +1,6 @@
 # BMad Loop
 
-BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps.
+BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps. Requires bmad-core-tools and bmad-method.
 
 - **Plugin:** `bmad-loop` (`0.13.2`)
 - **Modules bundled:** `bmad-loop`

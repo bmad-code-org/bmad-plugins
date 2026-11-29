@@ -1,6 +1,6 @@
 # BMad Method
 
-Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives.
+Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives. Requires bmad-core-tools.
 
 - **Plugin:** `bmad-method` (`7.0.0`)
 - **Modules bundled:** `method`

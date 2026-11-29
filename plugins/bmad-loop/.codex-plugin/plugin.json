@@ -1,7 +1,7 @@
 {
   "name": "bmad-loop",
   "version": "0.13.2",
-  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
+  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents. (Requires bmad-core-tools and bmad-method)",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "BMad Loop",
     "shortDescription": "Autonomous ticket-tree loops",
-    "longDescription": "BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps.",
+    "longDescription": "BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps. Requires bmad-core-tools and bmad-method.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
     "capabilities": [

@@ -1,6 +1,6 @@
 # BMad Toolsmith
 
-Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks.
+Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks. Requires bmad-core-tools.
 
 - **Plugin:** `bmad-toolsmith` (`7.0.0`)
 - **Modules bundled:** `toolsmith`

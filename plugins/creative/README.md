@@ -1,6 +1,6 @@
 # BMad Creative
 
-Clio replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop prose linter, coached creative writing workflows, and collaborative studio rooms.
+Clio replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop prose linter, coached creative writing workflows, and collaborative studio rooms. Requires bmad-core-tools.
 
 - **Plugin:** `bmad-creative` (`7.0.0`)
 - **Modules bundled:** `creative`

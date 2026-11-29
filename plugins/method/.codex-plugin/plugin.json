@@ -1,7 +1,7 @@
 {
   "name": "bmad-method",
   "version": "7.0.0",
-  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
+  "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows. (Requires bmad-core-tools)",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "BMad Method",
     "shortDescription": "AI software delivery suite",
-    "longDescription": "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives.",
+    "longDescription": "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives. Requires bmad-core-tools.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
     "capabilities": [

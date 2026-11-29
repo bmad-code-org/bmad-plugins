@@ -108,6 +108,15 @@ python3 release.py --zip-existing
 python3 -m unittest -v test_release.py
 ```
 
+### Automated Upstream Sync
+
+`.github/workflows/sync.yml` runs against `main` on a 6-hour schedule, manual **Actions -> Sync Upstream Plugins -> Run workflow** (`workflow_dispatch`), or `repository_dispatch` (`upstream-release`). It rebuilds plugins from upstream default branches, runs unit tests plus `--validate` / `--zip-existing`, uploads `dist/*.zip` portal artifacts (`bmad-plugins-zips`) whenever a sync PR is created or updated (or on manual dispatch with `upload_zips` enabled), and opens or updates a PR on `chore/sync-upstream-plugins` (skipping redundant commits/pushes if the open PR already matches upstream, closing an obsolete sync PR if upstream matches `main` again, and never pushing directly to `main`).
+
+For repository permissions:
+
+- Enable **Settings -> Actions -> General -> Workflow permissions -> Allow GitHub Actions to create and approve pull requests** if using the default `GITHUB_TOKEN` (note: `pull_request` workflow runs for PRs opened or updated by `GITHUB_TOKEN` require approval from a maintainer with write access before running, while `sync.yml` already runs every check before opening or updating the PR).
+- Or configure a **`PLUGINS_SYNC_TOKEN`** secret (`contents: write` and `pull-requests: write`) so `Validate Plugins` CI runs automatically on generated sync PRs without manual approval. Cross-repo `repository_dispatch` (`upstream-release`) triggers from upstream repos likewise require an appropriately scoped token in those repos.
+
 ## License & Trademarks
 
 MIT — see [LICENSE](LICENSE) and [TRADEMARK.md](TRADEMARK.md). See [Contributors](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CONTRIBUTORS.md) in [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD).
