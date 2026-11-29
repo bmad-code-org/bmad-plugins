@@ -1,6 +1,6 @@
 # BMad Test Architect (TEA)
 
-Test Architect (TEA) adds Murat (bmad-tea) and eight testing workflows for test design, framework scaffolding, ATDD/automation, test review, NFR evaluation, and release-gate traceability.
+Test Architect (TEA) adds Murat and workflows for risk-based test design, framework scaffolding, ATDD and automation, test review, NFR evaluation, and release-gate traceability.
 
 - **Plugin:** `bmad-tea` (`4.6.2`)
 - **Modules bundled:** `tea`
@@ -8,19 +8,20 @@ Test Architect (TEA) adds Murat (bmad-tea) and eight testing workflows for test 
 
 ## Prerequisites
 
-Requires **bmad-core-tools** (`bmad` + `bmad-facilitate`).
+Requires **bmad-core-tools** (`bmad`).
 
 ## Install
 
-```bash
-claude plugin install bmad-tea --marketplace bmad-code-org/bmad-plugins
-```
+- **Claude Code:** `claude plugin install bmad-tea --marketplace bmad-code-org/bmad-plugins` (or `/plugin marketplace add bmad-code-org/bmad-plugins` then `/plugin install bmad-tea@bmad`)
+- **GitHub Copilot CLI:** `copilot plugin marketplace add bmad-code-org/bmad-plugins` then `copilot plugin install bmad-tea@bmad`
+- **OpenAI Codex:** `codex plugin marketplace add bmad-code-org/bmad-plugins`, then install `bmad-tea` via `/plugins` in Codex CLI / Codex App
+- **Qwen Code:** `qwen extensions install bmad-code-org/bmad-plugins:bmad-tea`
 
-Or inside Claude Code: `/plugin marketplace add bmad-code-org/bmad-plugins`, then `/plugin install bmad-tea@bmad`.
+In Claude Code, plugin skills are namespaced as `/<plugin>:<skill>` (for example, `/bmad-tea:...`), or invoke them naturally by describing what you want.
 
 ## Setup
 
-Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run `/bmad setup` in your project.
+Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run BMad setup inside your project (ask your agent to set up BMad, or run `/bmad-core-tools:bmad setup` in Claude Code).
 
 ## Included Skills (10)
 

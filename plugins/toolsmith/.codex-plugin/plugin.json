@@ -18,12 +18,20 @@
   ],
   "interface": {
     "displayName": "BMad Toolsmith",
-    "shortDescription": "Author, optimize, migrate, and benchmark AI skills, memory agents, and modules.",
-    "longDescription": "Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, document templates, and shareable BMOD modules, while bmad-eval runs clean-room quality, baseline, variant, and trigger-matrix benchmarks.",
+    "shortDescription": "Build & eval AI skills",
+    "longDescription": "Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Build and evaluate a new custom skill with Smithy",
+      "Convert these prompts into a skill with trigger evals"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

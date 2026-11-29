@@ -19,12 +19,20 @@
   ],
   "interface": {
     "displayName": "BMad Method",
-    "shortDescription": "Full-lifecycle AI software delivery agents, specs, ticket trees, builds, and reviews.",
-    "longDescription": "The BMad Method software delivery suite: Mary (Analyst), John (PM), Sally (UX Designer), Winston (Architect), Sofia (Product Owner), and Amelia (Developer), together with bmad-build, bmad-build-auto, bmad-code-review, bmad-walkthrough, bmad-project-context, bmad-qa-generate-e2e-tests, and bmad-retrospective.",
+    "shortDescription": "AI software delivery suite",
+    "longDescription": "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Plan and build a new feature with BMad Method",
+      "Run a multi-lens code review on my current branch"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

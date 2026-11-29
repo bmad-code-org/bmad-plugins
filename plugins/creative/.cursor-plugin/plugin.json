@@ -1,8 +1,7 @@
 {
   "name": "bmad-creative",
-  "displayName": "BMad Creative",
-  "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
   "version": "7.0.0",
+  "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -17,6 +16,7 @@
     "talks",
     "presentations"
   ],
+  "displayName": "BMad Creative",
   "skills": "./skills/",
   "logo": "./assets/icon.png"
 }

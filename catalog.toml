@@ -1,0 +1,166 @@
+[meta]
+author_name = "Brian (BMad) Madison"
+developer_name = "BMad Code Open Source Team"
+license = "MIT"
+marketplace_name = "bmad"
+marketplace_display_name = "BMad"
+marketplace_description = "Breakthrough Method of Agile AI-Driven Development — modular BMad v7 skills for software delivery, facilitation, toolsmithing, startups, creative work, QA, and unattended loops."
+
+[[sources]]
+slug = "bmad-code-org/BMAD-METHOD"
+modules = ["core-tools", "method", "toolsmith", "founder", "creative"]
+grouped = true
+
+[[sources]]
+slug = "bmad-code-org/bmad-method-test-architecture-enterprise"
+modules = ["tea"]
+grouped = false
+
+[[sources]]
+slug = "bmad-code-org/bmad-loop"
+modules = ["bmad-loop"]
+grouped = false
+
+[[plugins]]
+dir_name = "core-tools"
+name = "bmad-core-tools"
+display_name = "BMad Core Tools"
+short_description = "BMad Agent & core tools"
+description = "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review."
+long_description = "Required foundation for every BMad module: the BMad Agent (bmad) for project setup, status, updates, migrations, and modular help, alongside shared facilitation, research, review, and ideation skills."
+category = "Productivity"
+keywords = ["bmad", "agents", "facilitation", "brainstorming", "research", "review", "skills"]
+suggested_prompts = [
+  "Initialize BMad in this project",
+  "Brainstorm and stress-test an idea with BMad",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["core-tools"]
+requires_note = ""
+
+[[plugins]]
+dir_name = "method"
+name = "bmad-method"
+display_name = "BMad Method"
+short_description = "AI software delivery suite"
+description = "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows."
+long_description = "Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives."
+category = "Developer Tools"
+keywords = ["bmad", "agile", "specs", "architecture", "ux", "tickets", "development"]
+suggested_prompts = [
+  "Plan and build a new feature with BMad Method",
+  "Run a multi-lens code review on my current branch",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["method"]
+requires_note = "Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`)."
+
+[[plugins]]
+dir_name = "toolsmith"
+name = "bmad-toolsmith"
+display_name = "BMad Toolsmith"
+short_description = "Build & eval AI skills"
+description = "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval."
+long_description = "Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks."
+category = "Developer Tools"
+keywords = ["bmad", "toolsmith", "skills", "evals", "agents", "modules"]
+suggested_prompts = [
+  "Build and evaluate a new custom skill with Smithy",
+  "Convert these prompts into a skill with trigger evals",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["toolsmith"]
+requires_note = "Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`)."
+
+[[plugins]]
+dir_name = "founder"
+name = "bmad-founder"
+display_name = "BMad Founder"
+short_description = "Startup & pitch advisor"
+description = "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room."
+long_description = "Nadia coaches startup strategy, pricing, unit economics, market sizing, fundraising, and investor pitch rehearsal using deterministic Python math in one shared business record."
+category = "Productivity"
+keywords = ["bmad", "founder", "startup", "fundraising", "pitch", "pricing", "runway"]
+suggested_prompts = [
+  "Run a startup diagnostic and calculate runway with Nadia",
+  "Craft a pitch deck and rehearse in the Pitch Room",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["founder"]
+requires_note = "Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`)."
+
+[[plugins]]
+dir_name = "creative"
+name = "bmad-creative"
+display_name = "BMad Creative"
+short_description = "Creative writing & studio"
+description = "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving."
+long_description = "Clio replaces the Creative Intelligence Suite with a persistent voice guide, anti-slop prose linter, coached creative writing workflows, and collaborative studio rooms."
+category = "Productivity"
+keywords = ["bmad", "creative", "writing", "storytelling", "talks", "presentations"]
+suggested_prompts = [
+  "Outline a conference keynote in my voice with Clio",
+  "Convene the Creative Studio on a tough problem",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["creative"]
+requires_note = "Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`)."
+
+[[plugins]]
+dir_name = "tea"
+name = "bmad-tea"
+display_name = "BMad Test Architect (TEA)"
+short_description = "Risk-based test architecture"
+description = "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates."
+long_description = "Test Architect (TEA) adds Murat and workflows for risk-based test design, framework scaffolding, ATDD and automation, test review, NFR evaluation, and release-gate traceability."
+category = "Developer Tools"
+keywords = ["bmad", "testing", "qa", "automation", "traceability", "tea"]
+suggested_prompts = [
+  "Design a risk-based test strategy with Murat",
+  "Run test traceability and check release gate readiness",
+]
+homepage = "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise"
+repository = "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise"
+modules = ["tea"]
+requires_note = "Requires **bmad-core-tools** (`bmad`)."
+
+[[plugins]]
+dir_name = "bmad-loop"
+name = "bmad-loop"
+display_name = "BMad Loop"
+short_description = "Autonomous ticket-tree loops"
+description = "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents."
+long_description = "BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps."
+category = "Developer Tools"
+keywords = ["bmad", "automation", "orchestrator", "autonomous", "tickets", "loop"]
+suggested_prompts = [
+  "Set up bmad-loop for unattended ticket execution",
+  "Prepare an epic sweep for autonomous ticket builds",
+]
+homepage = "https://github.com/bmad-code-org/bmad-loop"
+repository = "https://github.com/bmad-code-org/bmad-loop"
+modules = ["bmad-loop"]
+requires_note = "Requires **bmad-core-tools** and **bmad-method**."
+
+[[portal_bundles]]
+dir_name = "bmad"
+name = "bmad"
+display_name = "BMad"
+short_description = "BMad Core, Method & Toolsmith"
+description = "Self-contained BMad bundle combining Core Tools, BMad Method, and Toolsmith for end-to-end AI software delivery and skill authoring."
+long_description = "Self-contained official portal bundle combining BMad Core Tools (bmad agent, facilitation, brainstorming, research, review), BMad Method (planning, UX, architecture, ticket trees, builds), and Toolsmith (Smithy and bmad-eval) in one dependency-free plugin."
+category = "Developer Tools"
+keywords = ["bmad", "agile", "agents", "specs", "architecture", "toolsmith", "skills"]
+suggested_prompts = [
+  "Initialize BMad in this project",
+  "Plan and build a new feature end to end with BMad Method",
+]
+homepage = "https://github.com/bmad-code-org/BMAD-METHOD"
+repository = "https://github.com/bmad-code-org/BMAD-METHOD"
+modules = ["core-tools", "method", "toolsmith"]
+requires_note = ""

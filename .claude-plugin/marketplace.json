@@ -4,14 +4,13 @@
     "name": "Brian (BMad) Madison"
   },
   "metadata": {
-    "description": "Breakthrough Method of Agile Ai Driven Development — modular BMad v7 skills for software delivery, facilitation, toolsmithing, startups, creative work, and QA."
+    "description": "Breakthrough Method of Agile AI-Driven Development — modular BMad v7 skills for software delivery, facilitation, toolsmithing, startups, creative work, QA, and unattended loops."
   },
   "plugins": [
     {
       "name": "bmad-core-tools",
-      "source": "./plugins/core-tools",
-      "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
       "version": "7.0.0",
+      "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -27,14 +26,14 @@
         "review",
         "skills"
       ],
+      "source": "./plugins/core-tools",
       "category": "Productivity",
       "strict": true
     },
     {
       "name": "bmad-method",
-      "source": "./plugins/method",
-      "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
       "version": "7.0.0",
+      "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -50,14 +49,14 @@
         "tickets",
         "development"
       ],
+      "source": "./plugins/method",
       "category": "Developer Tools",
       "strict": true
     },
     {
       "name": "bmad-toolsmith",
-      "source": "./plugins/toolsmith",
-      "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
       "version": "7.0.0",
+      "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -72,14 +71,14 @@
         "agents",
         "modules"
       ],
+      "source": "./plugins/toolsmith",
       "category": "Developer Tools",
       "strict": true
     },
     {
       "name": "bmad-founder",
-      "source": "./plugins/founder",
-      "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
       "version": "7.0.0",
+      "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -95,14 +94,14 @@
         "pricing",
         "runway"
       ],
+      "source": "./plugins/founder",
       "category": "Productivity",
       "strict": true
     },
     {
       "name": "bmad-creative",
-      "source": "./plugins/creative",
-      "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
       "version": "7.0.0",
+      "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -117,14 +116,14 @@
         "talks",
         "presentations"
       ],
+      "source": "./plugins/creative",
       "category": "Productivity",
       "strict": true
     },
     {
       "name": "bmad-tea",
-      "source": "./plugins/tea",
-      "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates.",
       "version": "4.6.2",
+      "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -139,14 +138,14 @@
         "traceability",
         "tea"
       ],
+      "source": "./plugins/tea",
       "category": "Developer Tools",
       "strict": true
     },
     {
       "name": "bmad-loop",
-      "source": "./plugins/bmad-loop",
-      "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
       "version": "0.13.2",
+      "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -161,6 +160,7 @@
         "tickets",
         "loop"
       ],
+      "source": "./plugins/bmad-loop",
       "category": "Developer Tools",
       "strict": true
     }

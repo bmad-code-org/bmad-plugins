@@ -1,8 +1,7 @@
 {
   "name": "bmad-founder",
-  "displayName": "BMad Founder",
-  "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
   "version": "7.0.0",
+  "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
   "author": {
     "name": "Brian (BMad) Madison"
   },
@@ -18,6 +17,7 @@
     "pricing",
     "runway"
   ],
+  "displayName": "BMad Founder",
   "skills": "./skills/",
   "logo": "./assets/icon.png"
 }

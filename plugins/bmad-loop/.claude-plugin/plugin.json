@@ -1,7 +1,7 @@
 {
   "name": "bmad-loop",
-  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
   "version": "0.13.2",
+  "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
   "author": {
     "name": "Brian (BMad) Madison"
   },

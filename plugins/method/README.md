@@ -1,6 +1,6 @@
 # BMad Method
 
-The BMad Method software delivery suite: Mary (Analyst), John (PM), Sally (UX Designer), Winston (Architect), Sofia (Product Owner), and Amelia (Developer), together with bmad-build, bmad-build-auto, bmad-code-review, bmad-walkthrough, bmad-project-context, bmad-qa-generate-e2e-tests, and bmad-retrospective.
+Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives.
 
 - **Plugin:** `bmad-method` (`7.0.0`)
 - **Modules bundled:** `method`
@@ -8,19 +8,20 @@ The BMad Method software delivery suite: Mary (Analyst), John (PM), Sally (UX De
 
 ## Prerequisites
 
-Requires **bmad-core-tools** (`bmad` + `bmad-facilitate`).
+Requires **bmad-core-tools** (`bmad` and `bmad-facilitate`).
 
 ## Install
 
-```bash
-claude plugin install bmad-method --marketplace bmad-code-org/bmad-plugins
-```
+- **Claude Code:** `claude plugin install bmad-method --marketplace bmad-code-org/bmad-plugins` (or `/plugin marketplace add bmad-code-org/bmad-plugins` then `/plugin install bmad-method@bmad`)
+- **GitHub Copilot CLI:** `copilot plugin marketplace add bmad-code-org/bmad-plugins` then `copilot plugin install bmad-method@bmad`
+- **OpenAI Codex:** `codex plugin marketplace add bmad-code-org/bmad-plugins`, then install `bmad-method` via `/plugins` in Codex CLI / Codex App
+- **Qwen Code:** `qwen extensions install bmad-code-org/bmad-plugins:bmad-method`
 
-Or inside Claude Code: `/plugin marketplace add bmad-code-org/bmad-plugins`, then `/plugin install bmad-method@bmad`.
+In Claude Code, plugin skills are namespaced as `/<plugin>:<skill>` (for example, `/bmad-method:...`), or invoke them naturally by describing what you want.
 
 ## Setup
 
-Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run `/bmad setup` in your project.
+Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run BMad setup inside your project (ask your agent to set up BMad, or run `/bmad-core-tools:bmad setup` in Claude Code).
 
 ## Included Skills (14)
 

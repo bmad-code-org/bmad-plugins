@@ -18,12 +18,20 @@
   ],
   "interface": {
     "displayName": "BMad Loop",
-    "shortDescription": "Setup, resolution, and epic sweep skills for the unattended bmad-loop orchestrator.",
-    "longDescription": "BMad Loop integrates the bmad-loop CLI/TUI orchestrator with your v7 ticket tree via bmad-loop-setup, bmad-loop-resolve, and bmad-loop-sweep.",
+    "shortDescription": "Autonomous ticket-tree loops",
+    "longDescription": "BMad Loop integrates the unattended bmad-loop CLI/TUI orchestrator with your v7 ticket tree for autonomous multi-agent execution, verification, and deferred work sweeps.",
     "developerName": "BMad Code Open Source Team",
     "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/bmad-loop",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Set up bmad-loop for unattended ticket execution",
+      "Prepare an epic sweep for autonomous ticket builds"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

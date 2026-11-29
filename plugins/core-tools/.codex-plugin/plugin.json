@@ -19,12 +19,20 @@
   ],
   "interface": {
     "displayName": "BMad Core Tools",
-    "shortDescription": "The BMad Agent and shared facilitation, research, review, and ideation skills.",
-    "longDescription": "Required foundation for every BMad module: the BMad Agent (bmad) for setup, status, updates, migrations, and modular help, plus bmad-facilitate, bmad-customize, bmad-advanced-elicitation, bmad-brainstorming, bmad-deep-recon, bmad-forge-idea, bmad-ingest, bmad-party-mode, bmad-review, and bmad-shard-pro.",
+    "shortDescription": "BMad Agent & core tools",
+    "longDescription": "Required foundation for every BMad module: the BMad Agent (bmad) for project setup, status, updates, migrations, and modular help, alongside shared facilitation, research, review, and ideation skills.",
     "developerName": "BMad Code Open Source Team",
     "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Initialize BMad in this project",
+      "Brainstorm and stress-test an idea with BMad"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }

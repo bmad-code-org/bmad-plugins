@@ -19,12 +19,20 @@
   ],
   "interface": {
     "displayName": "BMad Founder",
-    "shortDescription": "Startup advisory, financial modeling, fundraising docs, and investor pitch rehearsal.",
-    "longDescription": "Nadia (bmad-founder-agent-advisor) coaches 17 business documents in one living business record, computes runway, unit economics, market sizing, and cap tables in Python, and hosts an investor Pitch Room in bmad-party-mode.",
+    "shortDescription": "Startup & pitch advisor",
+    "longDescription": "Nadia coaches startup strategy, pricing, unit economics, market sizing, fundraising, and investor pitch rehearsal using deterministic Python math in one shared business record.",
     "developerName": "BMad Code Open Source Team",
     "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
     "websiteURL": "https://github.com/bmad-code-org/BMAD-METHOD",
-    "logo": "./assets/icon.png"
+    "defaultPrompt": [
+      "Run a startup diagnostic and calculate runway with Nadia",
+      "Craft a pitch deck and rehearse in the Pitch Room"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   },
   "skills": "./skills/"
 }
