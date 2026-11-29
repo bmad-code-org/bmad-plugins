@@ -10,7 +10,7 @@
     {
       "name": "bmad-core-tools",
       "version": "7.0.0",
-      "description": "BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
+      "description": "Required base for BMad plugins: BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -33,7 +33,7 @@
     {
       "name": "bmad-method",
       "version": "7.0.0",
-      "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows.",
+      "description": "AI software delivery from idea to release with Mary, John, Sally, Winston, Sofia, and Amelia, plus right-sized build and review workflows. (Requires bmad-core-tools)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -56,7 +56,7 @@
     {
       "name": "bmad-toolsmith",
       "version": "7.0.0",
-      "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval.",
+      "description": "Build, convert, review, package, migrate, and evaluate standalone or BMad skills, memory agents, and custom modules with Smithy and bmad-eval. (Requires bmad-core-tools)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -78,7 +78,7 @@
     {
       "name": "bmad-founder",
       "version": "7.0.0",
-      "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room.",
+      "description": "Nadia, the Founder Advisor: startup diagnostics, customer evidence, Python runway and cap-table math, pitch decks, and an investor Pitch Room. (Requires bmad-core-tools)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -101,7 +101,7 @@
     {
       "name": "bmad-creative",
       "version": "7.0.0",
-      "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving.",
+      "description": "Clio, the Creative Director: voice-grounded talks, essays, scripts, stories, worlds, visual decks, and non-code creative problem solving. (Requires bmad-core-tools)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -123,7 +123,7 @@
     {
       "name": "bmad-tea",
       "version": "4.6.2",
-      "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates.",
+      "description": "Murat, the Test Architect: risk-based test strategy, framework setup, automation, test review, NFR assessment, traceability, and release gates. (Requires bmad-core-tools)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
@@ -145,7 +145,7 @@
     {
       "name": "bmad-loop",
       "version": "0.13.2",
-      "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents.",
+      "description": "Unattended ticket-tree build orchestrator: wires and resolves autonomous implementation, verification, and commit loops across coding agents. (Requires bmad-core-tools and bmad-method)",
       "author": {
         "name": "Brian (BMad) Madison"
       },
