@@ -3,8 +3,8 @@ code = "founder"
 version = "7.1.0"
 update_source = "plugin:bmad-founder"
 required_skills = [
-  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-facilitate", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad", version = "7.0.0", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-facilitate", version = "7.0.0", source = "plugin:bmad-core-tools" },
 ]
 pre_install_message = ""
 post_install_message = """Founder is installed.
@@ -22,10 +22,10 @@ default = "{project-root}/company"
 
 [skill]
 recommended_skills = [
-  { skill = "bmad-brainstorming", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-deep-recon", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-forge-idea", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-brainstorming", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-deep-recon", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-forge-idea", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-party-mode", source = "plugin:bmad-core-tools" },
 ]
 
 [skill.help]

@@ -3,8 +3,8 @@ code = "creative"
 version = "7.1.0"
 update_source = "plugin:bmad-creative"
 required_skills = [
-  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-facilitate", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad", version = "7.0.0", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-facilitate", version = "7.0.0", source = "plugin:bmad-core-tools" },
 ]
 pre_install_message = ""
 post_install_message = """Creative is installed.
@@ -28,12 +28,12 @@ scope = "user"
 
 [skill]
 recommended_skills = [
-  { skill = "bmad-brainstorming", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-forge-idea", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-deep-recon", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-review", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-brainstorming", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-forge-idea", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-deep-recon", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-party-mode", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-advanced-elicitation", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-review", source = "plugin:bmad-core-tools" },
 ]
 
 [skill.help]

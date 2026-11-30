@@ -129,7 +129,12 @@ def _build_synthetic_sources(root: Path) -> dict[str, Path]:
         "bmod-bmad-loop",
         '[bmod]\ncode = "bmad-loop"\nversion = "0.13.2"\n'
         'update_source = "github:bmad-code-org/bmad-loop/skills"\n'
-        'skills = ["bmad-loop-setup"]\n',
+        'skills = ["bmad-loop-setup"]\n'
+        'required_skills = [\n'
+        '  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },\n'
+        '  # the build skill ships in method\n'
+        '  { skill = "bmad-build", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },\n'
+        ']\n',
     )
     _write_skill(
         loop_repo,
@@ -150,6 +155,14 @@ def _init_plugins_repo(root: Path) -> Path:
     (repo / "assets").mkdir()
     shutil.copy2(REPO_ROOT / "assets/icon.png", repo / "assets/icon.png")
     return repo
+
+
+TARGET_CORE = "github:bmad-code-org/BMAD-METHOD/skills/core-tools"
+TARGETS = {
+    TARGET_CORE: "bmad-core-tools",
+    "github:bmad-code-org/BMAD-METHOD/skills/method": "bmad-method",
+    "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills": "bmad-tea",
+}
 
 
 class TomlRewriterTests(unittest.TestCase):
@@ -181,21 +194,97 @@ class TomlRewriterTests(unittest.TestCase):
             original,
             "bmad-method",
             "github:bmad-code-org/BMAD-METHOD/skills/method",
+            requirement_targets=TARGETS,
         )
         data = tomllib.loads(rewritten)
         self.assertEqual(data["bmod"]["update_source"], "plugin:bmad-method")
-        self.assertEqual(
-            data["bmod"]["required_skills"][0]["source"],
-            "github:bmad-code-org/BMAD-METHOD/skills/core-tools",
-        )
+        self.assertEqual(data["bmod"]["required_skills"][0]["source"], "plugin:bmad-core-tools")
         self.assertEqual(data["skill"]["source"], "plugin:bmad-method")
-        self.assertEqual(
-            data["skill"]["recommended_skills"][0]["source"],
-            "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills",
-        )
+        self.assertEqual(data["skill"]["recommended_skills"][0]["source"], "plugin:bmad-tea")
         self.assertEqual(data["other"]["a[b]"]["source"], "github:bmad-code-org/BMAD-METHOD/skills/method")
         self.assertEqual(data["bmod_extra"][0]["update_source"], "github:bmad-code-org/BMAD-METHOD/skills/method")
         self.assertIn("# single quotes", rewritten)
+
+    def test_rewrite_requirement_sources_in_every_shape_and_nothing_else(self) -> None:
+        original = (
+            "[bmod]\n"
+            'code = "founder"\n'
+            'update_source = "github:bmad-code-org/BMAD-METHOD/skills/founder"\n'
+            "required_skills = [ # trailing comment, source = 'github:x/y'\n"
+            '  "bmod-founder-helper",\n'
+            '  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },\n'
+            "  # { skill = 'commented', source = 'github:bmad-code-org/BMAD-METHOD/skills/core-tools' },\n"
+            "  {skill='bmad-facilitate',source='github:bmad-code-org/BMAD-METHOD/skills/core-tools'}\n"
+            "]\n"
+            'recommended_skills = [{ skill = "source", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]\n'
+            'post_install_message = """source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" stays"""\n\n'
+            "[skill]\n"
+            "required_skills = []\n"
+            "recommended_skills = [\n"
+            '  { skill = "bmad-tea", source = "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills" },\n'
+            "]\n\n"
+            "[skill.help]\n"
+            'required_skills = [{ skill = "bmad", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]\n'
+        )
+        rewritten = release.rewrite_bmod_toml(
+            original,
+            "bmad-founder",
+            "github:bmad-code-org/BMAD-METHOD/skills/founder",
+            requirement_targets=TARGETS,
+        )
+        data = tomllib.loads(rewritten)
+        required = data["bmod"]["required_skills"]
+        self.assertEqual(required[0], "bmod-founder-helper")
+        self.assertEqual(required[1]["source"], "plugin:bmad-core-tools")
+        self.assertEqual(required[2]["source"], "plugin:bmad-core-tools")
+        self.assertEqual(data["bmod"]["recommended_skills"][0], {"skill": "source", "source": "plugin:bmad-core-tools"})
+        self.assertEqual(data["skill"]["recommended_skills"][0]["source"], "plugin:bmad-tea")
+        self.assertIn('stays"""', rewritten)
+        self.assertEqual(data["bmod"]["post_install_message"].count("github:"), 1)
+        # [skill.help] is not a requirement table, so its look-alike key is left alone.
+        self.assertEqual(data["skill"]["help"]["required_skills"][0]["source"], TARGET_CORE)
+        self.assertIn("# trailing comment, source = 'github:x/y'", rewritten)
+        self.assertIn("# { skill = 'commented', source = '" + TARGET_CORE + "' },", rewritten)
+        self.assertIn("{skill='bmad-facilitate',source=\"plugin:bmad-core-tools\"}", rewritten)
+
+        dotted = release.rewrite_bmod_toml(
+            'bmod.update_source = "github:o/r/skills/a"\n'
+            'bmod.required_skills = [{ skill = "x", source = "github:o/r/skills/b" }]\n',
+            "plug-a",
+            "github:o/r/skills/a",
+            requirement_targets={"github:o/r/skills/b": "plug-b"},
+        )
+        self.assertEqual(tomllib.loads(dotted)["bmod"]["required_skills"][0]["source"], "plugin:plug-b")
+
+    def test_rewrite_rejects_unmapped_or_unrewritable_requirement_sources(self) -> None:
+        unmapped = (
+            '[bmod]\nupdate_source = "github:o/r/skills/a"\n'
+            'required_skills = [{ skill = "x", source = "github:other/repo/skills" }]\n'
+        )
+        with self.assertRaises(SystemExit):
+            release.rewrite_bmod_toml(unmapped, "p", "github:o/r/skills/a", requirement_targets={"github:o/r/skills/b": "q"})
+        quoted_key = (
+            '[bmod]\nupdate_source = "github:o/r/skills/a"\n'
+            'required_skills = [{ skill = "x", "source" = "github:o/r/skills/b" }]\n'
+        )
+        with self.assertRaises(SystemExit):
+            release.rewrite_bmod_toml(quoted_key, "p", "github:o/r/skills/a", requirement_targets={"github:o/r/skills/b": "q"})
+
+    def test_requirement_targets_point_bundle_at_itself_and_modules_at_owners(self) -> None:
+        catalog = release.load_catalog(REPO_ROOT / "catalog.toml")
+        d = Path(".")
+        mods = {
+            code: release.DiscoveredModule(code, "7.0.0", "bmad-code-org/BMAD-METHOD", f"github:bmad-code-org/BMAD-METHOD/skills/{code}", d, ())
+            for code in ("core-tools", "method", "toolsmith", "founder")
+        }
+        by_name = {spec.name: spec for spec in catalog.all_specs}
+        founder = release.requirement_targets(by_name["bmad-founder"], catalog, mods)
+        self.assertEqual(founder[TARGET_CORE], "bmad-core-tools")
+        self.assertEqual(founder["github:bmad-code-org/BMAD-METHOD/skills/founder"], "bmad-founder")
+        bundle = release.requirement_targets(by_name["bmad"], catalog, mods)
+        self.assertEqual(bundle[TARGET_CORE], "bmad")
+        self.assertEqual(bundle["github:bmad-code-org/BMAD-METHOD/skills/method"], "bmad")
+        self.assertEqual(bundle["github:bmad-code-org/BMAD-METHOD/skills/founder"], "bmad-founder")
 
     def test_rewrite_root_dotted_keys_and_ignores_nested_bmod_dotted_under_other_table(self) -> None:
         original = (
@@ -328,6 +417,21 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
             self.assertFalse((repo / "plugins/toolbox").exists())
             self.assertFalse((repo / "plugins/core-tools/skills/bmad/UNTRACKED_DIRTY.txt").exists())
 
+            # Requirement sources point at the plugin that ships the skill; the bundle points at itself.
+            def req_sources(rel: str, table: str, field: str) -> list[str]:
+                data = tomllib.loads((repo / "plugins" / rel / "bmod.toml").read_text())
+                return [entry["source"] for entry in data[table][field]]
+
+            self.assertEqual(req_sources("method/skills/bmod-method", "bmod", "required_skills"), ["plugin:bmad-core-tools"])
+            self.assertEqual(req_sources("method/skills/bmad-build", "skill", "recommended_skills"), ["plugin:bmad-tea"])
+            self.assertEqual(req_sources("bmad/skills/bmod-method", "bmod", "required_skills"), ["plugin:bmad"])
+            self.assertEqual(req_sources("bmad/skills/bmad-build", "skill", "recommended_skills"), ["plugin:bmad-tea"])
+            self.assertEqual(
+                req_sources("bmad-loop/skills/bmod-bmad-loop", "bmod", "required_skills"),
+                ["plugin:bmad-core-tools", "plugin:bmad-method"],
+            )
+            self.assertIn("# the build skill ships in method", (repo / "plugins/bmad-loop/skills/bmod-bmad-loop/bmod.toml").read_text())
+
             # Verify closed Agent Plugins 1.0 schema (no "skills"), composerIcon, neutral README
             bmad_dir_out = repo / "plugins/bmad"
             self.assertTrue((bmad_dir_out / "TRADEMARK.md").is_file())
@@ -369,17 +473,35 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
                 "bmod-method",
                 '[bmod]\ncode = "method"\nversion = "7.0.1"\n'
                 'update_source = "github:bmad-code-org/BMAD-METHOD/skills/method"\n'
-                'skills = ["bmad-build"]\n',
+                'skills = ["bmad-build"]\n'
+                'required_skills = [{ skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]\n',
             )
             subprocess.run(["git", "add", "-A"], cwd=bmad_dir, check=True)
             subprocess.run(["git", "commit", "-q", "-m", "bump method"], cwd=bmad_dir, check=True)
 
+            tea_arg = f"--source=bmad-code-org/bmad-method-test-architecture-enterprise={sources['bmad-code-org/bmad-method-test-architecture-enterprise']}"
             self.assertEqual(
                 release.main(
-                    [f"--source=bmad-code-org/BMAD-METHOD={bmad_dir}", "--only=bmad-method"],
+                    [f"--source=bmad-code-org/BMAD-METHOD={bmad_dir}", tea_arg, "--only=bmad-method"],
                     repo_root=repo,
                 ),
                 0,
+            )
+            # bmad-loop's requirements live in BMAD-METHOD, which --only must also read to resolve them.
+            self.assertEqual(
+                release.main(
+                    [
+                        f"--source=bmad-code-org/BMAD-METHOD={bmad_dir}",
+                        f"--source=bmad-code-org/bmad-loop={sources['bmad-code-org/bmad-loop']}",
+                        "--only=bmad-loop",
+                    ],
+                    repo_root=repo,
+                ),
+                0,
+            )
+            self.assertEqual(
+                req_sources("bmad-loop/skills/bmod-bmad-loop", "bmod", "required_skills"),
+                ["plugin:bmad-core-tools", "plugin:bmad-method"],
             )
             self.assertEqual(json.loads((repo / "plugins/method/.claude-plugin/plugin.json").read_text())["version"], "7.0.1")
             self.assertEqual(json.loads((repo / "plugins/bmad/.claude-plugin/plugin.json").read_text())["version"], "7.0.1")
@@ -394,7 +516,11 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
                 ["--only=,"],
                 ["--only=nonexistent"],
                 ["--source=bmad-code-org/bmad-loop="],
-                [f"--source=bmad-code-org/bmad-loop={root / 'missing-dir'}"],
+                [
+                    f"--source=bmad-code-org/BMAD-METHOD={bmad_dir}",
+                    tea_arg,
+                    f"--source=bmad-code-org/bmad-loop={root / 'missing-dir'}",
+                ],
             ):
                 with self.assertRaises(SystemExit):
                     release.main(bad_argv, repo_root=repo)
@@ -418,6 +544,23 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 release.validate_repo(repo)
             founder_bmod.write_text(orig_fb)
+
+            method_bmod = repo / "plugins/method/skills/bmod-method/bmod.toml"
+            orig_mb = method_bmod.read_text()
+            for bad_source in (TARGET_CORE, "plugin:bmad-method", "plugin:bmad", "plugin:bmad-missing"):
+                self.assertIn('"plugin:bmad-core-tools"', orig_mb)
+                method_bmod.write_text(orig_mb.replace('"plugin:bmad-core-tools"', f'"{bad_source}"'))
+                with self.assertRaises(SystemExit):
+                    release.validate_repo(repo)
+            method_bmod.write_text(orig_mb)
+            bundle_bmod = repo / "plugins/bmad/skills/bmod-method/bmod.toml"
+            orig_bb = bundle_bmod.read_text()
+            self.assertIn('source = "plugin:bmad" }', orig_bb)
+            bundle_bmod.write_text(orig_bb.replace('source = "plugin:bmad" }', 'source = "plugin:bmad-core-tools" }'))
+            with self.assertRaises(SystemExit):
+                release.validate_repo(repo)
+            bundle_bmod.write_text(orig_bb)
+            release.validate_repo(repo)
 
             dup_dir = repo / "plugins/founder/skills/bmad"
             _write_skill(
