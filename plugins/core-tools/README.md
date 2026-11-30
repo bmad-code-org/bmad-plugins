@@ -2,7 +2,7 @@
 
 Required foundation for every BMad module: the BMad Agent (bmad) for project setup, status, updates, migrations, and modular help, alongside shared facilitation, research, review, and ideation skills.
 
-- **Plugin:** `bmad-core-tools` (`7.0.0`)
+- **Plugin:** `bmad-core-tools` (`7.1.0`)
 - **Modules bundled:** `core-tools`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 
