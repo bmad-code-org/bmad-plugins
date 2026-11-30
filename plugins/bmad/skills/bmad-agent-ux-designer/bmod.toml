@@ -2,14 +2,14 @@
 bmod = "bmod-method"
 source = "plugin:bmad"
 required_skills = [
-  { skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-facilitate", source = "plugin:bmad" },
 ]
 recommended_skills = [
   "bmad-agent-po",
   "bmad-agent-pm",
   "bmad-agent-architect",
-  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-party-mode", source = "plugin:bmad" },
+  { skill = "bmad-advanced-elicitation", source = "plugin:bmad" },
 ]
 
 [skill.help]

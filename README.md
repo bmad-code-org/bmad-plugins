@@ -87,7 +87,7 @@ agy plugin install ./bmad-plugins/plugins/bmad
 
 ## Maintainers
 
-Requires Python 3.11+ (stdlib only); metadata lives in `catalog.toml`:
+Requires Python 3.11+ (stdlib only); metadata lives in `catalog.toml`. The build rewrites each skill's own `bmod.toml` sources to `plugin:<name>`, and each `required_skills` / `recommended_skills` source to the plugin that ships that skill (`plugins/bmad` points at itself); `--validate` enforces both:
 
 ```bash
 # Rebuild all 7 modular plugins + portal bundle from upstream default branches (main)

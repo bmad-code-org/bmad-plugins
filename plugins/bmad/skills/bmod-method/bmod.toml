@@ -17,7 +17,7 @@ skills = [
   "bmad-retrospective",
   "bmad-walkthrough",
 ]
-required_skills = [{ skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+required_skills = [{ skill = "bmad", version = "7.0.0", source = "plugin:bmad" }]
 scripts = ["scripts/tickets.py"]
 pre_install_message = ""
 post_install_message = '''
