@@ -28,6 +28,8 @@ These evidence kinds point at the target. `npm exec --prefix {tea_evaluations_fo
 | A `process` finding in `interpretation.json` whose outcome is right and whose steps are wrong or wasteful                                                                                                                                                                                                                                                               | `process-finding`       | An operation phase or oracle pointer that misnames the step.                          |
 | A rule the target never states, or states two ways, found while authoring requirements (Stages 1 to 3)                                                                                                                                                                                                                                                                  | `authoring`             | A requirement the adopter has not confirmed; confirm it first.                        |
 
+A clean control the scoring policy's `cleanControlTolerance` absorbed passes, and its false positives are still evidence: the verdict basis lists each one (`resolved false-positive in trial N, within the clean-control tolerance`), and the evidence artifact's `reducedProbeOutcomes[].cleanControl` and `strength.cleanControl` give the false-positive trials, the valid trials and the tolerance. Classify each one as an `intermittent-behavior` like any split vote. The `pr` tier's `oracle-agreement` check warns on each absorbed false positive and blocks on one past the tolerance. A rate that climbs toward the tolerance across runs is a target regression; raise the tolerance only with the adopter's recorded reason.
+
 A rare clean-control failure is evidence even when a rerun passes. Example: a defect probe's clean arm fails its qualification one execution in sixty because SKILL.md never says where the reply-format request goes relative to the closing address. Read the failing output against the requirements: the output is wrong and the oracle is right, so record a `clean-control-failure` citing that run's qualification record (a clean control's scored trials can also show it, as an `intermittent-behavior`), keep the oracle, and fix SKILL.md at the decision point.
 
 The same test holds for every target kind. Only the artifact a fix lands in changes:
@@ -41,6 +43,16 @@ The same test holds for every target kind. Only the artifact a fix lands in chan
 | Tool-use system        | The tool descriptions the agent reads, or the agent's tool-choice rules.      |
 | promptfoo target       | The prompt or provider configuration the suite runs.                          |
 | Test-review mechanism  | The rule, pattern or report logic that judged the test.                       |
+
+## Read the triage
+
+Every `preflight`, `run`, `score` and `ci` that stops prints one `triage:` line per failure: its likely class, the evidence it rests on and the cheapest next command. Start every classification from those lines, then confirm it in the cited files.
+
+- `infrastructure`: the target could not run or answer, including the `unparsable` state (no reply met the registry entry's `outputSchema` after one retry). Nothing about behavior is known, so there is nothing to classify: rerun the command it names. Seeded probe qualifications made earlier under the same inputs are reused and make no qualification call, so the failed probe qualifies again; the legs, the clean controls and the scored trials of a `run` always run again.
+- `instrument`: a mutated arm that held, a seeded fault eval-quality did not see fire, an authoring defect or a probe the score could not decide. Repair the mutation, witness, case or oracle (`## Map discipline and preflight checks to repairs`), check that the corpus lint is clean, and prove the probe alone with `preflight --probe <probeId>`.
+- `possible-target`: a clean arm, a clean control or a clean-control trial the unmutated target failed. Apply `## Classify before repairing` to the evidence it names before any repair. An intermittent failure absorbed by the clean-arm tolerance is still evidence: read its `baseline-first.json` when the triage or `run.json` `cleanArmTolerance.absorbed` names one.
+
+A probe that `score` could not decide (exit 3, no evidence artifact) does not hold the baseline back: accept the probes that have evidence with `compare --accept --allow-gaps`, which records the rest as named gaps that CI does not enforce, and carry each gap into the gap report with its repair.
 
 ## Record target findings
 
