@@ -2,7 +2,7 @@
 
 Smithy (bmad-toolsmith) coaches and builds standalone or BMad skills, agents, memory agents, templates, and BMOD modules, paired with bmad-eval for clean-room quality and trigger benchmarks. Requires bmad-core-tools.
 
-- **Plugin:** `bmad-toolsmith` (`7.1.0`)
+- **Plugin:** `bmad-toolsmith` (`7.2.0`)
 - **Modules bundled:** `toolsmith`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 

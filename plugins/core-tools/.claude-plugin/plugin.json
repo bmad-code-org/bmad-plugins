@@ -1,6 +1,6 @@
 {
   "name": "bmad-core-tools",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "description": "Required base for BMad plugins: BMad Agent (setup, updates, help), adaptive document facilitation, brainstorming, deep research, party mode, and multi-lens review.",
   "author": {
     "name": "Brian (BMad) Madison"

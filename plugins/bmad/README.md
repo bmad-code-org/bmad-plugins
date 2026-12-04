@@ -2,7 +2,7 @@
 
 Self-contained official portal bundle combining BMad Core Tools (bmad agent, facilitation, brainstorming, research, review), BMad Method (planning, UX, architecture, ticket trees, builds), and Toolsmith (Smithy and bmad-eval) in one dependency-free plugin.
 
-- **Plugin:** `bmad` (`7.1.0`)
+- **Plugin:** `bmad` (`7.2.0`)
 - **Modules bundled:** `core-tools`, `method`, `toolsmith`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 

@@ -2,7 +2,7 @@
 
 Nadia coaches startup strategy, pricing, unit economics, market sizing, fundraising, and investor pitch rehearsal using deterministic Python math in one shared business record. Requires bmad-core-tools.
 
-- **Plugin:** `bmad-founder` (`7.1.0`)
+- **Plugin:** `bmad-founder` (`7.2.0`)
 - **Modules bundled:** `founder`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 
