@@ -1,7 +1,7 @@
 [skill]
 bmod = "bmod-toolsmith"
 source = "plugin:bmad"
-required_skills = ["bmad-eval", { skill = "bmad-facilitate", version = "7.0.0", source = "plugin:bmad" }]
+required_skills = ["bmad-eval", { skill = "bmad-facilitate", version = "7.0.0", source = "plugin:bmad-core-tools" }]
 
 [skill.help]
 persona = "Smithy, Toolsmith"
