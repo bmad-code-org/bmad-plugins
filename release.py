@@ -5,7 +5,9 @@ Clones (or reads locally via `--source`) each skill source repository, discovers
 v7 modules from their `bmod.toml` records, copies each plugin's skill folders
 with `[bmod].update_source` and `[skill].source` rewritten to `plugin:<name>`
 and each `required_skills` / `recommended_skills` source rewritten to the
-plugin that ships that skill (the bundle itself for skills it carries), stamps per-platform manifests (Claude Code, OpenAI Codex, Cursor, Antigravity),
+marketplace plugin that ships that skill, rewrites each module catalog entry's
+`source` to the marketplace plugin that ships that module, stamps per-platform manifests
+(Claude Code, OpenAI Codex, Cursor, Antigravity),
 updates the three root marketplace indexes, and optionally exports and validates
 clean rootless `.zip` archives under `dist/` for OpenAI Plugin Portal uploads.
 
@@ -37,6 +39,8 @@ LICENSE_REL = Path("LICENSE")
 TRADEMARK_REL = Path("TRADEMARK.md")
 ICON_REL = Path("assets/icon.png")
 DIST_REL = Path("dist")
+# Module catalog the BMad Agent offers modules from (`modules.py catalog`), relative to a plugin root.
+MODULE_CATALOG_REL = Path("skills/bmad/assets/modules.toml")
 
 CLAUDE_MP_REL = Path(".claude-plugin/marketplace.json")
 CODEX_MP_REL = Path(".agents/plugins/marketplace.json")
@@ -533,7 +537,12 @@ def _rewrite_source_assignment(
             kind = "skill"
     if kind is None:
         return None
+    new_line = _replace_assigned_string(line, target)
+    return None if new_line is None else (kind, new_line)
 
+
+def _replace_assigned_string(line: str, target: str) -> str | None:
+    """Replace the single-line string literal assigned on `line` with `"<target>"`, keeping the rest."""
     eq_idx = line.find("=")
     ws_end = eq_idx + 1
     while ws_end < len(line) and line[ws_end] in " \t":
@@ -542,7 +551,7 @@ def _rewrite_source_assignment(
     lit_end = _string_literal_end(rhs)
     if lit_end is None:
         return None
-    return kind, f'{line[:ws_end]}"{target}"{rhs[lit_end:]}'
+    return f'{line[:ws_end]}"{target}"{rhs[lit_end:]}'
 
 
 def _starts_requirement_array(line: str, current_table: str | None, *, at_root: bool) -> bool:
@@ -704,6 +713,87 @@ def rewrite_bmod_toml(
     return rewritten
 
 
+def _is_modules_entry_header(line: str) -> bool:
+    """True when `line` is the `[[modules]]` array-of-tables header that opens a catalog entry."""
+    if not line.lstrip(" \t").startswith("[["):
+        return False
+    try:
+        probe = tomllib.loads(f"{line.rstrip()}\n")
+    except tomllib.TOMLDecodeError:
+        return False
+    return probe == {"modules": [{}]}
+
+
+def module_plugins(catalog: Catalog) -> dict[str, str]:
+    """Map each module code to the marketplace plugin that ships it, the one name every built plugin uses."""
+    return {code: plugin.name for plugin in catalog.plugins for code in plugin.modules}
+
+
+def rewrite_module_catalog(original: str, targets: dict[str, str], label: str = "modules.toml") -> str:
+    """Rewrite each `[[modules]]` entry's `source` to `plugin:<name>` for the plugin `targets` maps its code to.
+
+    Every entry must carry a string `code` that `targets` maps and a string `source`;
+    anything else fails the build. Comments and layout are preserved, and the result
+    is proven to change nothing but those `source` values.
+    """
+    original = original.removeprefix("\ufeff")
+    try:
+        orig_data = tomllib.loads(original)
+    except tomllib.TOMLDecodeError as error:
+        fail(f"{label}: invalid TOML: {error}")
+    entries = orig_data.get("modules")
+    if not isinstance(entries, list) or not entries:
+        fail(f"{label}: must define a non-empty [[modules]] list")
+
+    expected = copy.deepcopy(orig_data)
+    entry_targets: list[str] = []
+    for index, entry in enumerate(expected["modules"]):
+        code = entry.get("code")
+        if not isinstance(code, str) or not isinstance(entry.get("source"), str):
+            fail(f"{label}: modules[{index}] must have a string code and source")
+        if code not in targets:
+            fail(f"{label}: module {code!r} is not shipped by any plugin in catalog.toml")
+        entry_targets.append(f"plugin:{targets[code]}")
+        entry["source"] = entry_targets[-1]
+
+    out: list[str] = []
+    entry_index = -1
+    in_entry = False
+    triple_quote: str | None = None
+    bracket_depth = 0
+    rewrites = [0] * len(entry_targets)
+    for line in original.splitlines(keepends=True):
+        if triple_quote is None and bracket_depth == 0:
+            if line.lstrip(" \t").startswith("["):
+                in_entry = _is_modules_entry_header(line)
+                if in_entry:
+                    entry_index += 1
+            elif in_entry and "=" in line:
+                try:
+                    parsed_line = tomllib.loads(line)
+                except tomllib.TOMLDecodeError:
+                    parsed_line = {}
+                if set(parsed_line) == {"source"} and 0 <= entry_index < len(entry_targets):
+                    new_line = _replace_assigned_string(line, entry_targets[entry_index])
+                    if new_line is not None:
+                        rewrites[entry_index] += 1
+                        out.append(new_line)
+                        continue
+        triple_quote, bracket_depth = _scan_toml_line_state(line, triple_quote, bracket_depth)
+        out.append(line)
+
+    if rewrites != [1] * len(entry_targets):
+        fail(f"{label}: expected exactly one rewritable source line per [[modules]] entry, found {rewrites}")
+    rewritten = "".join(out)
+    try:
+        new_data = tomllib.loads(rewritten)
+    except tomllib.TOMLDecodeError as error:
+        fail(f"{label}: rewritten TOML invalid: {error}")
+    if new_data != expected:
+        fail(f"{label}: rewriting the module catalog changed unexpected keys")
+    return rewritten
+
+
 def _semver_key(version: str) -> tuple[int, int, int, int, tuple[tuple[int, int | str], ...]]:
     match = SEMVER_RE.match(version.strip())
     if not match:
@@ -861,18 +951,12 @@ def _write_plugin_manifests(
     (plugin_root / "README.md").write_text(_render_repo_plugin_readme(spec, version, skill_names), encoding="utf-8")
 
 
-def requirement_targets(
-    spec: PluginSpec, catalog: Catalog, all_modules: dict[str, DiscoveredModule]
-) -> dict[str, str]:
-    """Map each discovered module's GitHub source to the plugin `spec` should point its requirements at.
-
-    A module `spec` ships maps to `spec` itself (so the portal bundle points at itself);
-    any other module maps to the marketplace plugin that ships it.
-    """
-    owners = {code: plugin.name for plugin in catalog.plugins for code in plugin.modules}
+def requirement_targets(catalog: Catalog, all_modules: dict[str, DiscoveredModule]) -> dict[str, str]:
+    """Map each discovered module's GitHub source to the marketplace plugin that ships that module."""
+    owners = module_plugins(catalog)
     targets: dict[str, str] = {}
     for code, mod in sorted(all_modules.items()):
-        target = spec.name if code in spec.modules else owners.get(code)
+        target = owners.get(code)
         if target is None:
             continue
         prior = targets.setdefault(mod.expected_source, target)
@@ -918,7 +1002,7 @@ def _stage_plugin(
     discovered = [all_modules[code] for code in spec.modules]
     version = _resolve_bundle_version(discovered)
 
-    targets = requirement_targets(spec, catalog, all_modules)
+    targets = requirement_targets(catalog, all_modules)
 
     dest_dir.mkdir(parents=True)
     skills_dest = dest_dir / "skills"
@@ -943,6 +1027,17 @@ def _stage_plugin(
             )
             bmod_path.write_text(rewritten, encoding="utf-8")
             copied_names.append(skill_dir.name)
+
+    module_catalog = dest_dir / MODULE_CATALOG_REL
+    if module_catalog.is_file():
+        module_catalog.write_text(
+            rewrite_module_catalog(
+                module_catalog.read_text(encoding="utf-8-sig"),
+                module_plugins(catalog),
+                label=f"plugins/{spec.dir_name}/{MODULE_CATALOG_REL.as_posix()}",
+            ),
+            encoding="utf-8",
+        )
 
     icon_dest = dest_dir / ICON_REL
     icon_dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1315,32 +1410,50 @@ def _validate_plugin_manifests(
 
 
 def _validate_requirement_sources(
-    refs: list[tuple[PluginSpec, Path, str, dict[str, Any]]],
+    refs: list[tuple[Path, str, dict[str, Any]]],
     cat: Catalog,
     plugin_skill_sets: dict[str, set[str]],
 ) -> None:
-    """Each requirement source must be `plugin:<name>` for the plugin that ships the skill.
-
-    That is the declaring plugin itself when it carries the skill (the portal bundle),
-    otherwise the one marketplace plugin whose skills include it.
-    """
+    """Each requirement source must be `plugin:<name>` for the one marketplace plugin that ships the skill."""
     marketplace_names = {p.name for p in cat.plugins}
-    for spec, skill_dir, where, entry in refs:
+    for skill_dir, where, entry in refs:
         label = f"{skill_dir / 'bmod.toml'}: {where}"
         skill = entry.get("skill")
         source = entry.get("source")
         if not isinstance(source, str) or not source.startswith("plugin:"):
             fail(f"{label} source must be a plugin: source, got {source!r}")
         named = source.removeprefix("plugin:")
-        if skill in plugin_skill_sets[spec.name]:
-            expected = spec.name
-        else:
-            owners = [name for name in sorted(marketplace_names) if skill in plugin_skill_sets.get(name, set())]
-            if len(owners) != 1:
-                fail(f"{label} skill {skill!r} is shipped by no marketplace plugin")
-            expected = owners[0]
+        owners = [name for name in sorted(marketplace_names) if skill in plugin_skill_sets.get(name, set())]
+        if len(owners) != 1:
+            fail(f"{label} skill {skill!r} is shipped by no marketplace plugin")
+        expected = owners[0]
         if named != expected:
             fail(f"{label} source must be 'plugin:{expected}' (the plugin that ships {skill!r}), got {source!r}")
+
+
+def _validate_module_catalog(plugin_root: Path, spec: PluginSpec, cat: Catalog, skill_names: set[str]) -> None:
+    """A plugin shipping the BMad Agent must ship its module catalog with every source pointing at a plugin.
+
+    Each entry's source must be `plugin:<name>` for the marketplace plugin that ships that module.
+    """
+    path = plugin_root / MODULE_CATALOG_REL
+    label = f"plugins/{spec.dir_name}/{MODULE_CATALOG_REL.as_posix()}"
+    if not path.is_file():
+        if MODULE_CATALOG_REL.parts[1] in skill_names:
+            fail(f"{label}: missing")
+        return
+    data = _load_toml(path, label)
+    entries = data.get("modules")
+    if not isinstance(entries, list) or not entries:
+        fail(f"{label}: must define a non-empty [[modules]] list")
+    targets = module_plugins(cat)
+    for index, entry in enumerate(entries):
+        code = entry.get("code") if isinstance(entry, dict) else None
+        if code not in targets:
+            fail(f"{label}: modules[{index}] code {code!r} is not shipped by any plugin in catalog.toml")
+        expected = f"plugin:{targets[code]}"
+        if entry.get("source") != expected:
+            fail(f"{label}: module {code!r} source must be {expected!r}, got {entry.get('source')!r}")
 
 
 def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
@@ -1366,7 +1479,7 @@ def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
     seen_marketplace_skills: dict[str, str] = {}
     plugin_skill_sets: dict[str, set[str]] = {}
     plugin_module_versions: dict[str, dict[str, str]] = {}
-    requirement_refs: list[tuple[PluginSpec, Path, str, dict[str, Any]]] = []
+    requirement_refs: list[tuple[Path, str, dict[str, Any]]] = []
 
     for spec in cat.all_specs:
         plugin_root = plugins_dir / spec.dir_name
@@ -1398,7 +1511,7 @@ def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
             _validate_skill_frontmatter(skill_dir / "SKILL.md", skill_dir.name)
             bmod_data = _load_toml(skill_dir / "bmod.toml", f"plugins/{spec.dir_name}/skills/{skill_dir.name}")
             for where, entry in requirement_entries(bmod_data):
-                requirement_refs.append((spec, skill_dir, where, entry))
+                requirement_refs.append((skill_dir, where, entry))
             bmod_tbl = bmod_data.get("bmod")
             skill_tbl = bmod_data.get("skill")
             if not isinstance(bmod_tbl, dict) and not isinstance(skill_tbl, dict):
@@ -1446,6 +1559,7 @@ def validate_repo(repo_root: Path, catalog: Catalog | None = None) -> None:
                 fail(f"plugins/{spec.dir_name}: skill {sname!r} references missing [skill].bmod {stbl.get('bmod')!r}")
         if claimed_members != skill_names:
             fail(f"plugins/{spec.dir_name}: unclaimed skills {sorted(skill_names - claimed_members)}")
+        _validate_module_catalog(plugin_root, spec, cat, skill_names)
 
     _validate_requirement_sources(requirement_refs, cat, plugin_skill_sets)
 

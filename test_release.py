@@ -28,6 +28,25 @@ def _write_skill(root: Path, rel_parent: str, folder: str, bmod_toml: str, extra
     return skill_dir
 
 
+MODULE_CATALOG = (
+    "# Official modules catalog.\n\n"
+    + "".join(
+        f'[[modules]]\ncode = "{code}"\nname = "{code}"\nsource = "{source}" # upstream\nrecord_folder = "bmod-{code}"\n\n'
+        for code, source in (
+            ("core-tools", "github:bmad-code-org/BMAD-METHOD/skills/core-tools"),
+            ("method", "github:bmad-code-org/BMAD-METHOD/skills/method"),
+            ("founder", "github:bmad-code-org/BMAD-METHOD/skills/founder"),
+            ("creative", "github:bmad-code-org/BMAD-METHOD/skills/creative"),
+            ("toolsmith", "github:bmad-code-org/BMAD-METHOD/skills/toolsmith"),
+            ("tea", "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills"),
+        )
+    )
+    # Source before code, and a summary that mentions a source assignment.
+    + "[[modules]]\nsource = 'github:bmad-code-org/bmad-loop/skills'\n"
+    + 'summary = """not this: source = "github:x/y"\n"""\ncode = "bmad-loop"\n'
+)
+
+
 def _build_synthetic_sources(root: Path) -> dict[str, Path]:
     """Create synthetic grouped and ungrouped v7 upstream source repositories."""
     src_root = root / "upstream"
@@ -50,6 +69,7 @@ def _build_synthetic_sources(root: Path) -> dict[str, Path]:
         '[skill]\nbmod = "bmod-core-tools"\n'
         'source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools"\n',
     )
+    _write(bmad_repo / "skills/core-tools/bmad/assets/modules.toml", MODULE_CATALOG)
     _write_skill(
         bmad_repo,
         "skills/method",
@@ -270,21 +290,17 @@ class TomlRewriterTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             release.rewrite_bmod_toml(quoted_key, "p", "github:o/r/skills/a", requirement_targets={"github:o/r/skills/b": "q"})
 
-    def test_requirement_targets_point_bundle_at_itself_and_modules_at_owners(self) -> None:
+    def test_requirement_targets_map_each_module_source_to_its_marketplace_plugin(self) -> None:
         catalog = release.load_catalog(REPO_ROOT / "catalog.toml")
         d = Path(".")
         mods = {
             code: release.DiscoveredModule(code, "7.0.0", "bmad-code-org/BMAD-METHOD", f"github:bmad-code-org/BMAD-METHOD/skills/{code}", d, ())
             for code in ("core-tools", "method", "toolsmith", "founder")
         }
-        by_name = {spec.name: spec for spec in catalog.all_specs}
-        founder = release.requirement_targets(by_name["bmad-founder"], catalog, mods)
-        self.assertEqual(founder[TARGET_CORE], "bmad-core-tools")
-        self.assertEqual(founder["github:bmad-code-org/BMAD-METHOD/skills/founder"], "bmad-founder")
-        bundle = release.requirement_targets(by_name["bmad"], catalog, mods)
-        self.assertEqual(bundle[TARGET_CORE], "bmad")
-        self.assertEqual(bundle["github:bmad-code-org/BMAD-METHOD/skills/method"], "bmad")
-        self.assertEqual(bundle["github:bmad-code-org/BMAD-METHOD/skills/founder"], "bmad-founder")
+        self.assertEqual(
+            release.requirement_targets(catalog, mods),
+            {f"github:bmad-code-org/BMAD-METHOD/skills/{code}": f"bmad-{code}" for code in mods},
+        )
 
     def test_rewrite_root_dotted_keys_and_ignores_nested_bmod_dotted_under_other_table(self) -> None:
         original = (
@@ -304,6 +320,54 @@ class TomlRewriterTests(unittest.TestCase):
             release.rewrite_bmod_toml('[bmod]\nupdate_source = "github:wrong"\n', "p", "github:right")
         with self.assertRaises(SystemExit):
             release.rewrite_bmod_toml("not valid toml === [", "p", "github:right")
+
+
+class ModuleCatalogRewriterTests(unittest.TestCase):
+    def test_rewrite_points_every_entry_at_its_plugin_and_changes_nothing_else(self) -> None:
+        catalog = release.load_catalog(REPO_ROOT / "catalog.toml")
+        original = "\ufeff" + MODULE_CATALOG
+        rewritten = release.rewrite_module_catalog(original, release.module_plugins(catalog))
+        sources = {m["code"]: m["source"] for m in tomllib.loads(rewritten)["modules"]}
+        self.assertEqual(
+            sources,
+            {
+                "core-tools": "plugin:bmad-core-tools",
+                "method": "plugin:bmad-method",
+                "founder": "plugin:bmad-founder",
+                "creative": "plugin:bmad-creative",
+                "toolsmith": "plugin:bmad-toolsmith",
+                "tea": "plugin:bmad-tea",
+                "bmad-loop": "plugin:bmad-loop",
+            },
+        )
+        self.assertIn('source = "plugin:bmad-founder" # upstream\n', rewritten)
+        self.assertIn('not this: source = "github:x/y"', rewritten)
+        self.assertTrue(rewritten.startswith("# Official modules catalog."))
+        self.assertEqual(
+            rewritten.replace("plugin:", "").count("\n"), original.count("\n"), "line count must be unchanged"
+        )
+
+    def test_module_plugins_never_name_the_portal_bundle(self) -> None:
+        catalog = release.load_catalog(REPO_ROOT / "catalog.toml")
+        owners = release.module_plugins(catalog)
+        self.assertEqual(owners["core-tools"], "bmad-core-tools")
+        self.assertEqual(owners["method"], "bmad-method")
+        self.assertEqual(owners["toolsmith"], "bmad-toolsmith")
+        self.assertNotIn("bmad", owners.values())
+
+    def test_rewrite_rejects_unmapped_missing_or_unrewritable_entries(self) -> None:
+        targets = {"a": "plug-a"}
+        for bad in (
+            '[[modules]]\ncode = "zzz"\nsource = "github:o/r"\n',  # module no plugin ships
+            '[[modules]]\ncode = "a"\n',  # no source
+            '[[modules]]\nsource = "github:o/r"\n',  # no code
+            '[[modules]]\ncode = "a"\nsource = """github:o/r\n"""\n',  # multiline source literal
+            '[[modules]]\ncode = "a"\n[modules.extra]\nsource = "github:o/r"\n',  # source in a sub-table only
+            "[meta]\nsource = 'x'\n",  # no [[modules]]
+            "not valid toml === [",
+        ):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                release.rewrite_module_catalog(bad, targets)
 
 
 class CollectorAndVersionTests(unittest.TestCase):
@@ -417,20 +481,32 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
             self.assertFalse((repo / "plugins/toolbox").exists())
             self.assertFalse((repo / "plugins/core-tools/skills/bmad/UNTRACKED_DIRTY.txt").exists())
 
-            # Requirement sources point at the plugin that ships the skill; the bundle points at itself.
+            # Requirement sources name the marketplace plugin that ships the skill, in the bundle too.
             def req_sources(rel: str, table: str, field: str) -> list[str]:
                 data = tomllib.loads((repo / "plugins" / rel / "bmod.toml").read_text())
                 return [entry["source"] for entry in data[table][field]]
 
             self.assertEqual(req_sources("method/skills/bmod-method", "bmod", "required_skills"), ["plugin:bmad-core-tools"])
             self.assertEqual(req_sources("method/skills/bmad-build", "skill", "recommended_skills"), ["plugin:bmad-tea"])
-            self.assertEqual(req_sources("bmad/skills/bmod-method", "bmod", "required_skills"), ["plugin:bmad"])
+            self.assertEqual(req_sources("bmad/skills/bmod-method", "bmod", "required_skills"), ["plugin:bmad-core-tools"])
             self.assertEqual(req_sources("bmad/skills/bmad-build", "skill", "recommended_skills"), ["plugin:bmad-tea"])
             self.assertEqual(
                 req_sources("bmad-loop/skills/bmod-bmad-loop", "bmod", "required_skills"),
                 ["plugin:bmad-core-tools", "plugin:bmad-method"],
             )
             self.assertIn("# the build skill ships in method", (repo / "plugins/bmad-loop/skills/bmod-bmad-loop/bmod.toml").read_text())
+
+            # Module catalog entries name the marketplace plugin that ships each module, in the bundle too.
+            def catalog_sources(plugin_dir: str) -> dict[str, str]:
+                data = tomllib.loads((repo / "plugins" / plugin_dir / release.MODULE_CATALOG_REL).read_text())
+                return {m["code"]: m["source"] for m in data["modules"]}
+
+            core_catalog = catalog_sources("core-tools")
+            self.assertEqual(core_catalog["core-tools"], "plugin:bmad-core-tools")
+            self.assertEqual(core_catalog["method"], "plugin:bmad-method")
+            self.assertEqual(core_catalog["tea"], "plugin:bmad-tea")
+            self.assertEqual(core_catalog["bmad-loop"], "plugin:bmad-loop")
+            self.assertEqual(catalog_sources("bmad"), core_catalog)
 
             # Verify closed Agent Plugins 1.0 schema (no "skills"), composerIcon, neutral README
             bmad_dir_out = repo / "plugins/bmad"
@@ -555,11 +631,32 @@ class EndToEndBuildAndValidateTests(unittest.TestCase):
             method_bmod.write_text(orig_mb)
             bundle_bmod = repo / "plugins/bmad/skills/bmod-method/bmod.toml"
             orig_bb = bundle_bmod.read_text()
-            self.assertIn('source = "plugin:bmad" }', orig_bb)
-            bundle_bmod.write_text(orig_bb.replace('source = "plugin:bmad" }', 'source = "plugin:bmad-core-tools" }'))
+            self.assertIn('source = "plugin:bmad-core-tools" }', orig_bb)
+            bundle_bmod.write_text(orig_bb.replace('source = "plugin:bmad-core-tools" }', 'source = "plugin:bmad" }'))
             with self.assertRaises(SystemExit):
                 release.validate_repo(repo)
             bundle_bmod.write_text(orig_bb)
+            release.validate_repo(repo)
+
+            core_catalog_path = repo / "plugins/core-tools" / release.MODULE_CATALOG_REL
+            bundle_catalog_path = repo / "plugins/bmad" / release.MODULE_CATALOG_REL
+            orig_cc = core_catalog_path.read_text()
+            orig_bc = bundle_catalog_path.read_text()
+            for path, orig, good, bad in (
+                (core_catalog_path, orig_cc, '"plugin:bmad-founder"', '"github:bmad-code-org/BMAD-METHOD/skills/founder"'),
+                (core_catalog_path, orig_cc, '"plugin:bmad-founder"', '"plugin:bmad-creative"'),
+                (bundle_catalog_path, orig_bc, '"plugin:bmad-method"', '"plugin:bmad"'),
+                (core_catalog_path, orig_cc, 'code = "founder"', 'code = "unshipped"'),
+            ):
+                self.assertIn(good, orig)
+                path.write_text(orig.replace(good, bad, 1))
+                with self.assertRaises(SystemExit):
+                    release.validate_repo(repo)
+                path.write_text(orig)
+            core_catalog_path.unlink()
+            with self.assertRaises(SystemExit):
+                release.validate_repo(repo)
+            core_catalog_path.write_text(orig_cc)
             release.validate_repo(repo)
 
             dup_dir = repo / "plugins/founder/skills/bmad"
