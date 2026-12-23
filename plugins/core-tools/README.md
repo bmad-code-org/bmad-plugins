@@ -2,7 +2,7 @@
 
 Required foundation for every BMad module: the BMad Agent (bmad) for project setup, status, updates, migrations, and modular help, alongside shared facilitation, research, review, and ideation skills.
 
-- **Plugin:** `bmad-core-tools` (`7.2.1`)
+- **Plugin:** `bmad-core-tools` (`7.3.0`)
 - **Modules bundled:** `core-tools`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 
@@ -27,9 +27,9 @@ Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run
 - `bmad-brainstorming`
 - `bmad-customize`
 - `bmad-deep-recon`
+- `bmad-distill`
 - `bmad-facilitate`
 - `bmad-forge-idea`
-- `bmad-ingest`
 - `bmad-party-mode`
 - `bmad-review`
 - `bmad-shard-pro`

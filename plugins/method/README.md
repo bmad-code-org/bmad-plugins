@@ -2,7 +2,7 @@
 
 Full-lifecycle AI software delivery suite featuring Analyst, PM, UX Designer, Architect, Product Owner, and Developer personas plus specs, fractal ticket trees, builds, code reviews, walkthroughs, and retrospectives. Requires bmad-core-tools.
 
-- **Plugin:** `bmad-method` (`7.2.1`)
+- **Plugin:** `bmad-method` (`7.3.0`)
 - **Modules bundled:** `method`
 - **Repository:** [https://github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 
@@ -23,7 +23,7 @@ In Claude Code, plugin skills are namespaced as `/<plugin>:<skill>` (for example
 
 Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run BMad setup inside your project (ask your agent to set up BMad, or run `/bmad-core-tools:bmad setup` in Claude Code).
 
-## Included Skills (14)
+## Included Skills (13)
 
 - `bmod-method`
 - `bmad-agent-analyst`
@@ -36,6 +36,5 @@ Make sure [uv](https://docs.astral.sh/uv/) (Python 3.11+) is installed, then run
 - `bmad-build-auto`
 - `bmad-code-review`
 - `bmad-project-context`
-- `bmad-qa-generate-e2e-tests`
 - `bmad-retrospective`
 - `bmad-walkthrough`
